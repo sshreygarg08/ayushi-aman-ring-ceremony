@@ -319,15 +319,22 @@
     .map((link) => document.getElementById(link.getAttribute("data-section")))
     .filter(Boolean);
 
-  function moveNavIndicator(activeLink) {
+  function moveNavIndicator(activeLink, instant) {
     if (!pillNav || !navIndicator || !activeLink) return;
     const width = activeLink.offsetWidth;
     const left = activeLink.offsetLeft;
     if (!width) return;
+    if (instant) {
+      navIndicator.classList.add("is-instant");
+    }
     pillNav.classList.add("has-indicator");
     navIndicator.style.width = `${width}px`;
     navIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
     navIndicator.classList.add("is-ready");
+    if (instant) {
+      void navIndicator.offsetWidth;
+      navIndicator.classList.remove("is-instant");
+    }
   }
 
   // Interactive cursor-light sheen on glass cards (desktop pointers only)
@@ -387,8 +394,9 @@
       }
     });
     if (activeEl && activeId !== lastActiveId) {
+      const isFirstSync = lastActiveId === "";
       lastActiveId = activeId;
-      moveNavIndicator(activeEl);
+      moveNavIndicator(activeEl, isFirstSync);
     }
 
     // Subtle GPU transform parallax on couple photo frames (desktop & non-reduced-motion)
