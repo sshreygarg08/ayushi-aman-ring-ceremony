@@ -12,11 +12,11 @@ window.INVITE_CONFIG = {
     couple: "Ayushi & Aman",
     bride: {
       name: "Ayushi",
-      relation: "D/o Mrs. Rachna Garg & Mr. Amit Garg",
+      relation: "D/o Mrs. Rachna Garg\n& Mr. Amit Garg",
     },
     groom: {
       name: "Aman",
-      relation: "S/o Mrs. Meena Aggarwal & Mr. Mukesh Aggarwal",
+      relation: "S/o Mrs. Meena Aggarwal\n& Mr. Mukesh Aggarwal",
     },
     // ISO 8601 timestamp with explicit IST (+05:30) offset
     startISO: "2027-01-17T18:00:00+05:30",

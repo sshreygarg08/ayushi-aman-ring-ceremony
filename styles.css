@@ -333,6 +333,7 @@ code {
   display: grid;
   place-items: center;
   padding: 24px;
+  cursor: pointer;
   background:
     radial-gradient(ellipse 80% 65% at 22% 18%, rgba(220, 229, 214, 0.92), transparent 65%),
     radial-gradient(ellipse 75% 60% at 82% 76%, rgba(220, 224, 240, 0.88), transparent 65%),
@@ -892,9 +893,9 @@ body.intro-locked .music-fab {
 .family-card__relation {
   margin: 0;
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--ink-muted);
-  max-width: 30ch;
+  white-space: pre-line;
   margin-inline: auto;
   text-wrap: balance;
 }

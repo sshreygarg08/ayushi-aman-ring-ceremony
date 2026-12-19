@@ -260,6 +260,9 @@
   if (openInviteBtn) {
     openInviteBtn.addEventListener("click", openInvitation);
   }
+  if (introOverlay) {
+    introOverlay.addEventListener("click", openInvitation);
+  }
 
   /* ------------------------------------------------------------------
      4. Reveal Observer (IntersectionObserver, zero library cost)
