@@ -39,6 +39,51 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
+  /* Living atmosphere dynamic variables (smoothly interpolated by script.js) */
+  --bg-g1: rgba(186, 209, 173, 0.86);
+  --bg-g2: rgba(190, 201, 238, 0.86);
+  --bg-g3: rgba(194, 211, 182, 0.72);
+  --bg-g4: rgba(214, 202, 181, 0.28);
+  --orb1-a: rgba(162, 190, 148, 0.82);
+  --orb1-b: rgba(203, 219, 193, 0.34);
+  --orb2-a: rgba(176, 189, 234, 0.86);
+  --orb2-b: rgba(208, 215, 240, 0.36);
+  --orb3-a: rgba(170, 196, 156, 0.78);
+  --orb3-b: rgba(209, 223, 200, 0.32);
+  --orb4-a: rgba(209, 192, 162, 0.52);
+  --orb4-b: rgba(209, 192, 162, 0.16);
+  --veil-a: rgba(255, 255, 255, 0.42);
+  --veil-b: rgba(220, 226, 244, 0.28);
+  --bokeh-opacity: 1;
+  --grain-opacity: 0.028;
+  --nav-mist-top: rgba(246, 247, 243, 0.78);
+  --nav-mist-mid: rgba(246, 247, 243, 0.28);
+  --glass-grad-1: rgba(255, 255, 255, 0.62);
+  --glass-grad-2: rgba(255, 255, 255, 0.34);
+  --glass-grad-3: rgba(232, 236, 246, 0.38);
+  --glass-base: rgba(255, 255, 255, 0.14);
+  --glass-nav-1: rgba(255, 255, 255, 0.78);
+  --glass-nav-2: rgba(255, 255, 255, 0.56);
+  --glass-rim: rgba(255, 255, 255, 0.88);
+  --glass-ring: rgba(59, 82, 66, 0.08);
+  --glass-in-top: rgba(255, 255, 255, 0.98);
+  --glass-in-bot: rgba(201, 188, 166, 0.28);
+  --glass-drop: rgba(20, 24, 22, 0.14);
+  --bevel-border: rgba(201, 188, 166, 0.34);
+  --bevel-in: rgba(255, 255, 255, 0.72);
+  --pill-bg: #141816;
+  --pill-ink: #f6f7f3;
+  --btn-bg: #141816;
+  --btn-ink: #f6f7f3;
+  --btn-glass-bg: rgba(255, 255, 255, 0.72);
+  --btn-glass-border: rgba(59, 82, 66, 0.2);
+  --tile-1: rgba(255, 255, 255, 0.68);
+  --tile-2: rgba(255, 255, 255, 0.34);
+  --tile-border: rgba(255, 255, 255, 0.85);
+  --map-filter: saturate(0.78) contrast(0.98);
+  --sticker-glow: drop-shadow(0 0 0px rgba(216, 198, 166, 0));
+  --progress-grad: linear-gradient(90deg, var(--sage-deep) 0%, var(--champagne) 70%, var(--silver) 100%);
+
   /* Spacing & Shape */
   --radius-card: 30px;
   --radius-media: 20px;
@@ -158,10 +203,10 @@ code {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 70% at 14% 12%, rgba(186, 209, 173, 0.86), transparent 62%),
-    radial-gradient(ellipse 82% 64% at 88% 20%, rgba(190, 201, 238, 0.86), transparent 62%),
-    radial-gradient(ellipse 84% 66% at 52% 92%, rgba(194, 211, 182, 0.72), transparent 64%),
-    radial-gradient(ellipse 60% 50% at 48% 48%, rgba(214, 202, 181, 0.28), transparent 68%),
+    radial-gradient(ellipse 90% 70% at 14% 12%, var(--bg-g1), transparent 62%),
+    radial-gradient(ellipse 82% 64% at 88% 20%, var(--bg-g2), transparent 62%),
+    radial-gradient(ellipse 84% 66% at 52% 92%, var(--bg-g3), transparent 64%),
+    radial-gradient(ellipse 60% 50% at 48% 48%, var(--bg-g4), transparent 68%),
     var(--ivory);
 }
 
@@ -184,7 +229,7 @@ code {
   height: min(76vw, 660px);
   top: -16%;
   left: -14%;
-  background: radial-gradient(circle, rgba(162, 190, 148, 0.82) 0%, rgba(203, 219, 193, 0.34) 45%, rgba(220, 229, 214, 0) 72%);
+  background: radial-gradient(circle, var(--orb1-a) 0%, var(--orb1-b) 45%, transparent 72%);
   animation: driftSage 14s ease-in-out infinite alternate;
 }
 
@@ -193,7 +238,7 @@ code {
   height: min(72vw, 640px);
   top: 8%;
   right: -16%;
-  background: radial-gradient(circle, rgba(176, 189, 234, 0.86) 0%, rgba(208, 215, 240, 0.36) 46%, rgba(220, 224, 240, 0) 70%);
+  background: radial-gradient(circle, var(--orb2-a) 0%, var(--orb2-b) 46%, transparent 70%);
   animation: driftLilac 17s ease-in-out infinite alternate;
 }
 
@@ -202,7 +247,7 @@ code {
   height: min(72vw, 620px);
   bottom: -16%;
   left: 4%;
-  background: radial-gradient(circle, rgba(170, 196, 156, 0.78) 0%, rgba(209, 223, 200, 0.32) 48%, rgba(220, 229, 214, 0) 72%);
+  background: radial-gradient(circle, var(--orb3-a) 0%, var(--orb3-b) 48%, transparent 72%);
   animation: driftPistachio 16s ease-in-out infinite alternate;
 }
 
@@ -211,7 +256,7 @@ code {
   height: min(56vw, 480px);
   top: 38%;
   left: 34%;
-  background: radial-gradient(circle, rgba(209, 192, 162, 0.52) 0%, rgba(209, 192, 162, 0.16) 50%, rgba(201, 188, 166, 0) 72%);
+  background: radial-gradient(circle, var(--orb4-a) 0%, var(--orb4-b) 50%, transparent 72%);
   animation: driftChampagne 19s ease-in-out infinite alternate;
 }
 
@@ -222,8 +267,8 @@ code {
   background: linear-gradient(
     118deg,
     transparent 34%,
-    rgba(255, 255, 255, 0.42) 48%,
-    rgba(220, 226, 244, 0.28) 54%,
+    var(--veil-a) 48%,
+    var(--veil-b) 54%,
     transparent 68%
   );
   transform: translate3d(-24%, 0, 0) rotate(-6deg);
@@ -264,6 +309,7 @@ code {
 .bokeh-field {
   position: absolute;
   inset: -6% 0;
+  opacity: var(--bokeh-opacity);
   will-change: transform;
 }
 
@@ -302,7 +348,7 @@ code {
 .ambient-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.028;
+  opacity: var(--grain-opacity);
   background-image: radial-gradient(rgba(20, 24, 22, 0.7) 0.55px, transparent 0.55px);
   background-size: 14px 14px;
 }
@@ -324,19 +370,19 @@ code {
   .glass-pill-nav {
     background-image: linear-gradient(
       142deg,
-      rgba(255, 255, 255, 0.62) 0%,
-      rgba(255, 255, 255, 0.34) 48%,
-      rgba(232, 236, 246, 0.38) 100%
+      var(--glass-grad-1) 0%,
+      var(--glass-grad-2) 48%,
+      var(--glass-grad-3) 100%
     );
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.88);
+    background-color: var(--glass-base);
+    border: 1px solid var(--glass-rim);
     box-shadow:
-      0 2px 6px rgba(20, 24, 22, 0.03),
-      0 18px 42px -18px rgba(20, 24, 22, 0.14),
-      0 38px 80px -36px rgba(59, 82, 66, 0.18),
-      0 0 0 1px rgba(59, 82, 66, 0.08),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-      inset 0 -1px 0 rgba(201, 188, 166, 0.28);
+      0 2px 6px rgba(20, 24, 22, 0.04),
+      0 18px 42px -18px var(--glass-drop),
+      0 38px 80px -36px var(--glass-drop),
+      0 0 0 1px var(--glass-ring),
+      inset 0 1.5px 0 var(--glass-in-top),
+      inset 0 -1px 0 var(--glass-in-bot);
     backdrop-filter: blur(26px) saturate(175%);
     -webkit-backdrop-filter: blur(26px) saturate(175%);
   }
@@ -344,10 +390,10 @@ code {
   .glass-pill-nav {
     background-image: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.56) 100%
+      var(--glass-nav-1) 0%,
+      var(--glass-nav-2) 100%
     );
-    background-color: rgba(255, 255, 255, 0.22);
+    background-color: var(--glass-base);
   }
 }
 
@@ -365,8 +411,8 @@ code {
   border-radius: calc(var(--radius-card) - 10px);
   pointer-events: none;
   z-index: 1;
-  border: 1px solid rgba(201, 188, 166, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--bevel-border);
+  box-shadow: inset 0 1px 0 var(--bevel-in);
 }
 
 /* Ensure card content sits crisply above bevel and sheen overlays */
@@ -449,7 +495,7 @@ code {
   height: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--sage-deep) 0%, var(--champagne) 70%, var(--silver) 100%);
+  background: var(--progress-grad);
   will-change: transform;
 }
 
@@ -467,8 +513,8 @@ code {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   background:
-    radial-gradient(ellipse 80% 65% at 22% 18%, rgba(220, 229, 214, 0.92), transparent 65%),
-    radial-gradient(ellipse 75% 60% at 82% 76%, rgba(220, 224, 240, 0.88), transparent 65%),
+    radial-gradient(ellipse 80% 65% at 22% 18%, var(--bg-g1), transparent 65%),
+    radial-gradient(ellipse 75% 60% at 82% 76%, var(--bg-g2), transparent 65%),
     var(--ivory);
   opacity: 1;
   transition: opacity 820ms var(--ease-out-expo), visibility 820ms var(--ease-out-expo);
@@ -614,7 +660,7 @@ code {
   left: 0;
   right: 0;
   height: calc(74px + var(--safe-top));
-  background: linear-gradient(180deg, rgba(246, 247, 243, 0.78) 0%, rgba(246, 247, 243, 0.28) 58%, rgba(246, 247, 243, 0) 100%);
+  background: linear-gradient(180deg, var(--nav-mist-top) 0%, var(--nav-mist-mid) 58%, transparent 100%);
   pointer-events: none;
   z-index: -1;
 }
@@ -642,7 +688,7 @@ body.intro-locked .nav-shell {
   height: calc(100% - 10px);
   width: 64px;
   border-radius: var(--radius-pill);
-  background-color: var(--ink);
+  background-color: var(--pill-bg);
   box-shadow: 0 6px 16px -6px rgba(20, 24, 22, 0.45);
   pointer-events: none;
   opacity: 0;
@@ -685,13 +731,13 @@ body.intro-locked .nav-shell {
 }
 
 .nav-link.is-active {
-  color: var(--ivory);
+  color: var(--pill-ink);
   transition: color 180ms 40ms var(--ease-soft);
 }
 
 /* Fallback active fill before JS measures nav-indicator */
 .glass-pill-nav:not(.has-indicator) .nav-link.is-active {
-  background-color: var(--ink);
+  background-color: var(--pill-bg);
 }
 
 /* Expand touch target slightly on mobile while staying visually compact */
@@ -831,21 +877,22 @@ body.intro-locked .music-fab {
 }
 
 .btn-primary {
-  background-color: var(--ink);
-  color: var(--ivory);
-  border-color: var(--ink);
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
   box-shadow: 0 12px 26px -14px rgba(20, 24, 22, 0.45);
 }
 
 .btn-primary:hover {
   background-color: var(--sage-deep);
   border-color: var(--sage-deep);
+  color: var(--btn-ink);
 }
 
 .btn-glass {
-  background-color: rgba(255, 255, 255, 0.72);
+  background-color: var(--btn-glass-bg);
   color: var(--ink);
-  border-color: rgba(59, 82, 66, 0.2);
+  border-color: var(--btn-glass-border);
 }
 
 .btn-glass:hover {
@@ -1103,6 +1150,7 @@ body.intro-locked .music-fab {
   margin: 0 auto 20px;
   position: relative;
   display: block;
+  filter: var(--sticker-glow);
 }
 
 @media (min-width: 720px) {
@@ -1442,12 +1490,12 @@ body.intro-locked .music-fab {
   gap: 6px;
   padding: 16px 6px 14px;
   border-radius: 16px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(160deg, var(--tile-1) 0%, var(--tile-2) 100%);
+  border: 1px solid var(--tile-border);
   box-shadow:
-    0 8px 20px -14px rgba(20, 24, 22, 0.2),
-    0 0 0 1px rgba(59, 82, 66, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 8px 20px -14px var(--glass-drop),
+    0 0 0 1px var(--glass-ring),
+    inset 0 1px 0 var(--glass-in-top);
 }
 
 .countdown__sep {
@@ -1583,8 +1631,8 @@ body.intro-locked .music-fab {
   width: 100%;
   height: 100%;
   border: 0;
-  /* Softly mute overly saturated map colors to sit peacefully inside glass */
-  filter: saturate(0.78) contrast(0.98);
+  /* Harmonizes continuously with the living atmosphere */
+  filter: var(--map-filter);
 }
 
 .venue-card__note {
@@ -1825,499 +1873,4 @@ body.intro-locked .music-fab {
     font-size: 11px;
     letter-spacing: 0.11em;
   }
-}
-
-/* ==========================================================================
-   Theme Switcher Dock (bottom-left, mirrors music FAB)
-   ========================================================================== */
-.theme-dock {
-  position: fixed;
-  left: max(16px, env(safe-area-inset-left, 0px));
-  bottom: calc(18px + var(--safe-bottom));
-  z-index: 95;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  transition: opacity 500ms var(--ease-out-expo);
-}
-
-body.intro-locked .theme-dock {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.theme-fab {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  color: var(--ink);
-  transition: transform 260ms var(--ease-out-expo), background-color 260ms var(--ease-soft);
-}
-
-.theme-fab:hover {
-  transform: scale(1.05);
-}
-
-.theme-fab:active {
-  transform: scale(0.96);
-}
-
-.theme-fab__dot {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  background: var(--sage-deep);
-}
-
-.theme-popover {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 6px;
-  border-radius: 20px;
-  min-width: 142px;
-  transform-origin: bottom left;
-  animation: themePopIn 240ms var(--ease-out-expo) both;
-}
-
-.theme-popover[hidden] {
-  display: none;
-}
-
-@keyframes themePopIn {
-  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.94); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-.theme-opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 200ms var(--ease-soft), color 200ms var(--ease-soft);
-}
-
-.theme-opt:hover {
-  background-color: rgba(59, 82, 66, 0.09);
-}
-
-.theme-opt[aria-checked="true"] {
-  background-color: var(--ink);
-  color: var(--ivory);
-}
-
-.theme-swatch {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-}
-
-.theme-swatch--light {
-  background: linear-gradient(135deg, #dce5d6 0%, #f6f7f3 52%, #d3d9ee 100%);
-}
-
-.theme-swatch--dark {
-  background: linear-gradient(135deg, #101613 0%, #24302a 55%, #c9bca6 100%);
-}
-
-.theme-swatch--colorful {
-  background: linear-gradient(135deg, #f3bfd2 0%, #fbdcb8 48%, #c7e6c8 76%, #c8cff7 100%);
-}
-
-/* ==========================================================================
-   Theme 2: MIDNIGHT (Luxury Dark Evening Gala Glassmorphism)
-   ========================================================================== */
-html[data-theme="dark"] {
-  --ivory: #0e1311;
-  --ivory-soft: #161c19;
-  --sage: #1e2d25;
-  --pistachio: #283a30;
-  --lilac-bokeh: #222840;
-  --lilac-mist: #2d3556;
-  --champagne: #d8c6a6;
-  --silver: #c9d2d4;
-
-  --ink: #f4f2ec;
-  --ink-muted: #cad1cc;
-  --ink-subtle: #a9b4ad;
-  --sage-deep: #d8c6a6;
-
-  --glass-bg-fallback: rgba(20, 26, 23, 0.94);
-  --glass-bg: rgba(22, 29, 25, 0.56);
-  --glass-bg-strong: rgba(24, 31, 27, 0.78);
-  --glass-border: rgba(216, 198, 166, 0.24);
-  --glass-border-outer: rgba(216, 198, 166, 0.22);
-  --glass-shadow:
-    0 24px 60px -24px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(216, 198, 166, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-html[data-theme="dark"] .ambient-canvas {
-  background:
-    radial-gradient(ellipse 88% 68% at 14% 12%, rgba(44, 72, 56, 0.62), transparent 62%),
-    radial-gradient(ellipse 82% 66% at 88% 20%, rgba(54, 62, 108, 0.56), transparent 62%),
-    radial-gradient(ellipse 82% 66% at 50% 92%, rgba(36, 58, 46, 0.58), transparent 64%),
-    radial-gradient(ellipse 58% 48% at 48% 46%, rgba(168, 140, 96, 0.2), transparent 68%),
-    #0b0f0d;
-}
-
-html[data-theme="dark"] .orb-sage {
-  background: radial-gradient(circle, rgba(64, 108, 82, 0.58) 0%, rgba(40, 68, 52, 0.22) 46%, transparent 72%);
-}
-
-html[data-theme="dark"] .orb-lilac {
-  background: radial-gradient(circle, rgba(94, 104, 168, 0.52) 0%, rgba(56, 64, 112, 0.2) 48%, transparent 72%);
-}
-
-html[data-theme="dark"] .orb-pistachio {
-  background: radial-gradient(circle, rgba(58, 96, 74, 0.52) 0%, transparent 72%);
-}
-
-html[data-theme="dark"] .orb-champagne {
-  background: radial-gradient(circle, rgba(216, 192, 144, 0.28) 0%, rgba(196, 170, 122, 0.08) 50%, transparent 72%);
-}
-
-html[data-theme="dark"] .ambient-veil {
-  background: linear-gradient(
-    118deg,
-    transparent 34%,
-    rgba(216, 198, 166, 0.1) 48%,
-    rgba(160, 176, 224, 0.09) 54%,
-    transparent 68%
-  );
-}
-
-html[data-theme="dark"] .bokeh-dot {
-  filter: brightness(0.85) blur(1px);
-  opacity: 0.24;
-}
-
-html[data-theme="dark"] .ambient-grain {
-  opacity: 0.045;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.5px, transparent 0.5px);
-}
-
-html[data-theme="dark"] .intro-overlay {
-  background:
-    radial-gradient(ellipse 80% 65% at 22% 18%, rgba(44, 72, 56, 0.72), transparent 65%),
-    radial-gradient(ellipse 75% 60% at 82% 76%, rgba(54, 62, 108, 0.64), transparent 65%),
-    #0b0f0d;
-}
-
-html[data-theme="dark"] .nav-shell::before {
-  background: linear-gradient(180deg, rgba(11, 15, 13, 0.84) 0%, rgba(11, 15, 13, 0.34) 58%, rgba(11, 15, 13, 0) 100%);
-}
-
-@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
-  html[data-theme="dark"] .glass-card,
-  html[data-theme="dark"] .glass-surface,
-  html[data-theme="dark"] .glass-pill-nav {
-    background-image: linear-gradient(
-      142deg,
-      rgba(34, 44, 39, 0.62) 0%,
-      rgba(20, 26, 23, 0.44) 52%,
-      rgba(28, 32, 48, 0.46) 100%
-    );
-    background-color: rgba(18, 24, 21, 0.38);
-    border: 1px solid rgba(216, 198, 166, 0.24);
-    box-shadow:
-      0 2px 6px rgba(0, 0, 0, 0.32),
-      0 22px 48px -18px rgba(0, 0, 0, 0.55),
-      0 0 0 1px rgba(255, 255, 255, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 0 rgba(216, 198, 166, 0.14);
-  }
-}
-
-html[data-theme="dark"] .glass-card::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 15%),
-    rgba(216, 198, 166, 0.16) 0%,
-    rgba(164, 178, 224, 0.06) 40%,
-    transparent 68%
-  );
-}
-
-html[data-theme="dark"] .hero-card::after {
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(216, 198, 166, 0.14) 49%,
-    rgba(255, 255, 255, 0.04) 54%,
-    transparent 62%
-  );
-}
-
-html[data-theme="dark"] .card-bevel {
-  border-color: rgba(216, 198, 166, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-html[data-theme="dark"] .nav-indicator {
-  background-color: var(--champagne);
-  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6);
-}
-
-html[data-theme="dark"] .nav-link.is-active,
-html[data-theme="dark"] .glass-pill-nav:not(.has-indicator) .nav-link.is-active {
-  color: #121714;
-}
-
-html[data-theme="dark"] .btn-primary {
-  background-color: var(--champagne);
-  border-color: var(--champagne);
-  color: #121714;
-  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.6);
-}
-
-html[data-theme="dark"] .btn-primary:hover {
-  background-color: #e6d6ba;
-  border-color: #e6d6ba;
-}
-
-html[data-theme="dark"] .btn-glass {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: var(--ink);
-  border-color: rgba(216, 198, 166, 0.28);
-}
-
-html[data-theme="dark"] .btn-glass:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(216, 198, 166, 0.45);
-}
-
-html[data-theme="dark"] .countdown__unit {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border-color: rgba(216, 198, 166, 0.22);
-  box-shadow:
-    0 8px 20px -14px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-html[data-theme="dark"] .photo-frame__viewport {
-  border-color: rgba(216, 198, 166, 0.28);
-  background: #161c19;
-}
-
-html[data-theme="dark"] .map-frame {
-  border-color: rgba(216, 198, 166, 0.28);
-  background: #161c19;
-}
-
-html[data-theme="dark"] .map-frame iframe {
-  filter: invert(0.92) hue-rotate(180deg) saturate(0.58) brightness(0.92) contrast(0.96);
-}
-
-html[data-theme="dark"] .couple-sticker {
-  /* Subtle warm champagne backlight so Aman's dark charcoal suit stands out gracefully */
-  filter: drop-shadow(0 0 22px rgba(216, 198, 166, 0.22));
-}
-
-html[data-theme="dark"] .theme-opt:hover {
-  background-color: rgba(216, 198, 166, 0.14);
-}
-
-html[data-theme="dark"] .theme-opt[aria-checked="true"] {
-  background-color: var(--champagne);
-  color: #121714;
-}
-
-html[data-theme="dark"] .theme-fab__dot {
-  border-color: #151b18;
-  background: var(--champagne);
-}
-
-html[data-theme="dark"] .music-bars span {
-  background: var(--champagne);
-}
-
-/* ==========================================================================
-   Theme 3: BLOOM (Festive Pastel Jewel-Bokeh Celebration)
-   ========================================================================== */
-html[data-theme="colorful"] {
-  --ivory: #fdf7f5;
-  --ivory-soft: #faf0ee;
-  --sage: #cde6d0;
-  --pistachio: #bae0c2;
-  --lilac-bokeh: #d7daf9;
-  --lilac-mist: #e8c7dc;
-  --champagne: #e0a78f;
-  --silver: #d4b9c8;
-
-  --ink: #271722;
-  --ink-muted: #563a4d;
-  --ink-subtle: #6e4f63;
-  --sage-deep: #8d3c5c;
-
-  --glass-bg-fallback: rgba(255, 250, 248, 0.9);
-  --glass-bg: rgba(255, 249, 251, 0.48);
-  --glass-bg-strong: rgba(255, 250, 252, 0.74);
-  --glass-border: rgba(255, 255, 255, 0.88);
-  --glass-border-outer: rgba(141, 60, 92, 0.16);
-  --glass-shadow:
-    0 24px 60px -26px rgba(96, 44, 68, 0.18),
-    0 0 0 1px rgba(141, 60, 92, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-}
-
-html[data-theme="colorful"] .ambient-canvas {
-  background:
-    radial-gradient(ellipse 84% 64% at 12% 10%, rgba(246, 189, 211, 0.85), transparent 60%),
-    radial-gradient(ellipse 76% 60% at 88% 16%, rgba(190, 200, 250, 0.86), transparent 60%),
-    radial-gradient(ellipse 78% 62% at 22% 88%, rgba(182, 228, 198, 0.78), transparent 62%),
-    radial-gradient(ellipse 72% 58% at 86% 84%, rgba(253, 212, 168, 0.78), transparent 62%),
-    #fdf6f4;
-}
-
-html[data-theme="colorful"] .orb-sage {
-  background: radial-gradient(circle, rgba(244, 162, 194, 0.78) 0%, rgba(248, 198, 216, 0.34) 48%, transparent 72%);
-}
-
-html[data-theme="colorful"] .orb-lilac {
-  background: radial-gradient(circle, rgba(164, 178, 248, 0.8) 0%, rgba(202, 208, 252, 0.34) 48%, transparent 72%);
-}
-
-html[data-theme="colorful"] .orb-pistachio {
-  background: radial-gradient(circle, rgba(146, 216, 178, 0.72) 0%, rgba(188, 232, 206, 0.3) 48%, transparent 72%);
-}
-
-html[data-theme="colorful"] .orb-champagne {
-  background: radial-gradient(circle, rgba(252, 196, 134, 0.68) 0%, rgba(253, 220, 182, 0.22) 50%, transparent 72%);
-}
-
-html[data-theme="colorful"] .ambient-veil {
-  background: linear-gradient(
-    118deg,
-    transparent 32%,
-    rgba(255, 244, 248, 0.48) 48%,
-    rgba(232, 220, 255, 0.32) 54%,
-    transparent 68%
-  );
-}
-
-html[data-theme="colorful"] .intro-overlay {
-  background:
-    radial-gradient(ellipse 80% 65% at 18% 16%, rgba(246, 189, 211, 0.88), transparent 62%),
-    radial-gradient(ellipse 75% 60% at 84% 22%, rgba(190, 200, 250, 0.82), transparent 62%),
-    radial-gradient(ellipse 78% 60% at 48% 88%, rgba(253, 218, 178, 0.72), transparent 64%),
-    #fdf6f4;
-}
-
-html[data-theme="colorful"] .nav-shell::before {
-  background: linear-gradient(180deg, rgba(253, 246, 244, 0.78) 0%, rgba(253, 246, 244, 0.26) 58%, rgba(253, 246, 244, 0) 100%);
-}
-
-@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
-  html[data-theme="colorful"] .glass-card,
-  html[data-theme="colorful"] .glass-surface,
-  html[data-theme="colorful"] .glass-pill-nav {
-    background-image: linear-gradient(
-      142deg,
-      rgba(255, 255, 255, 0.64) 0%,
-      rgba(255, 244, 248, 0.36) 50%,
-      rgba(234, 236, 255, 0.42) 100%
-    );
-    border-color: rgba(255, 255, 255, 0.9);
-    box-shadow:
-      0 2px 6px rgba(96, 44, 68, 0.04),
-      0 18px 42px -18px rgba(96, 44, 68, 0.16),
-      0 38px 80px -36px rgba(102, 74, 150, 0.18),
-      0 0 0 1px rgba(141, 60, 92, 0.09),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-      inset 0 -1px 0 rgba(224, 167, 143, 0.32);
-  }
-}
-
-html[data-theme="colorful"] .card-bevel {
-  border-color: rgba(196, 126, 142, 0.32);
-}
-
-html[data-theme="colorful"] .scroll-progress__bar {
-  background: linear-gradient(90deg, #b85c82 0%, #e6a87c 50%, #7d8ee0 100%);
-}
-
-html[data-theme="colorful"] .nav-indicator {
-  background: linear-gradient(135deg, #6e2948 0%, #8e3d62 100%);
-  box-shadow: 0 6px 16px -6px rgba(110, 41, 72, 0.5);
-}
-
-html[data-theme="colorful"] .nav-link.is-active,
-html[data-theme="colorful"] .glass-pill-nav:not(.has-indicator) .nav-link.is-active {
-  color: #fff9f6;
-}
-
-html[data-theme="colorful"] .btn-primary {
-  background: linear-gradient(135deg, #682744 0%, #8c3d60 100%);
-  border-color: #682744;
-  color: #fff9f6;
-  box-shadow: 0 12px 26px -14px rgba(104, 39, 68, 0.48);
-}
-
-html[data-theme="colorful"] .btn-primary:hover {
-  background: linear-gradient(135deg, #541d36 0%, #783051 100%);
-  border-color: #541d36;
-}
-
-html[data-theme="colorful"] .countdown__unit {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 240, 246, 0.44) 100%);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 8px 20px -14px rgba(110, 41, 72, 0.2),
-    0 0 0 1px rgba(141, 60, 92, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-}
-
-html[data-theme="colorful"] .theme-opt:hover {
-  background-color: rgba(141, 60, 92, 0.1);
-}
-
-html[data-theme="colorful"] .theme-opt[aria-checked="true"] {
-  background: linear-gradient(135deg, #682744 0%, #8c3d60 100%);
-  color: #fff9f6;
-}
-
-html[data-theme="colorful"] .theme-fab__dot {
-  background: linear-gradient(135deg, #e0769f, #7f90e8);
-}
-
-html[data-theme="colorful"] .music-bars span {
-  background: #8d3c5c;
-}
-
-/* Smooth theme cross-fade on canvas & text */
-html,
-.ambient-canvas,
-.glass-card,
-.glass-pill-nav,
-.nav-link,
-.btn,
-.countdown__unit {
-  transition-property: color, background-color, border-color, box-shadow;
-  transition-duration: 320ms;
-  transition-timing-function: var(--ease-soft);
 }

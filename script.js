@@ -625,78 +625,438 @@
   }
 
   /* ------------------------------------------------------------------
-     9. Theme Switcher (Light / Dark / Colorful) with localStorage persistence
+     9. Living Atmosphere — Continuous Seamless Morph: Ivory → Bloom → Midnight
      ------------------------------------------------------------------ */
-  function initThemeSwitcher() {
-    const STORAGE_KEY = "aa_invite_theme";
-    const THEME_META = {
-      light: { color: "#F6F7F3", scheme: "light" },
-      dark: { color: "#0E1311", scheme: "dark" },
-      colorful: { color: "#FDF7F5", scheme: "light" },
-    };
+  function initLivingAtmosphere() {
+    if (prefersReducedMotion) return;
 
-    const dock = document.getElementById("themeDock");
-    const toggle = document.getElementById("themeToggle");
-    const popover = document.getElementById("themePopover");
-    const options = Array.from(document.querySelectorAll("[data-theme-choice]"));
+    const CYCLE_MS = 42000; // 42s gentle full cycle (~14s per mood)
+    const UPDATE_INTERVAL_MS = 50; // ~20fps smooth CSS-var blend with tiny CPU cost
+    const rootStyle = document.documentElement.style;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const metaScheme = document.querySelector('meta[name="color-scheme"]');
-    if (!toggle || !popover || !options.length) return;
 
-    function applyTheme(theme, persist) {
-      const next = Object.prototype.hasOwnProperty.call(THEME_META, theme) ? theme : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      if (metaTheme) metaTheme.setAttribute("content", THEME_META[next].color);
-      if (metaScheme) metaScheme.setAttribute("content", THEME_META[next].scheme);
-      options.forEach((btn) => {
-        const isCurrent = btn.getAttribute("data-theme-choice") === next;
-        btn.setAttribute("aria-checked", String(isCurrent));
+    // Each stop holds [r, g, b, a] arrays so every gradient & tint glides continuously
+    const MOODS = [
+      // 0: Ivory & Sage (Default sunlit morning)
+      {
+        ivory: [246, 247, 243, 1],
+        ink: [20, 24, 22, 1],
+        inkMuted: [67, 76, 70, 1],
+        inkSubtle: [84, 94, 88, 1],
+        sageDeep: [59, 82, 66, 1],
+        champagne: [201, 188, 166, 1],
+        bgG1: [186, 209, 173, 0.86],
+        bgG2: [190, 201, 238, 0.86],
+        bgG3: [194, 211, 182, 0.72],
+        bgG4: [214, 202, 181, 0.28],
+        orb1A: [162, 190, 148, 0.82],
+        orb1B: [203, 219, 193, 0.34],
+        orb2A: [176, 189, 234, 0.86],
+        orb2B: [208, 215, 240, 0.36],
+        orb3A: [170, 196, 156, 0.78],
+        orb3B: [209, 223, 200, 0.32],
+        orb4A: [209, 192, 162, 0.52],
+        orb4B: [209, 192, 162, 0.16],
+        veilA: [255, 255, 255, 0.42],
+        veilB: [220, 226, 244, 0.28],
+        navMistTop: [246, 247, 243, 0.78],
+        navMistMid: [246, 247, 243, 0.28],
+        glassGrad1: [255, 255, 255, 0.62],
+        glassGrad2: [255, 255, 255, 0.34],
+        glassGrad3: [232, 236, 246, 0.38],
+        glassBase: [255, 255, 255, 0.14],
+        glassNav1: [255, 255, 255, 0.78],
+        glassNav2: [255, 255, 255, 0.56],
+        glassRim: [255, 255, 255, 0.88],
+        glassRing: [59, 82, 66, 0.08],
+        glassInTop: [255, 255, 255, 0.98],
+        glassInBot: [201, 188, 166, 0.28],
+        glassDrop: [20, 24, 22, 0.14],
+        bevelBorder: [201, 188, 166, 0.34],
+        bevelIn: [255, 255, 255, 0.72],
+        pillBg: [20, 24, 22, 1],
+        pillInk: [246, 247, 243, 1],
+        btnBg: [20, 24, 22, 1],
+        btnInk: [246, 247, 243, 1],
+        btnGlassBg: [255, 255, 255, 0.72],
+        btnGlassBorder: [59, 82, 66, 0.2],
+        tile1: [255, 255, 255, 0.68],
+        tile2: [255, 255, 255, 0.34],
+        tileBorder: [255, 255, 255, 0.85],
+        bokehOpacity: 0.92,
+        grainOpacity: 0.028,
+        mapInvert: 0,
+        stickerGlow: 0,
+      },
+      // 1: Bloom (Pastel rose-blush, peach, mint & sky-lavender)
+      {
+        ivory: [253, 247, 245, 1],
+        ink: [39, 23, 34, 1],
+        inkMuted: [86, 58, 77, 1],
+        inkSubtle: [110, 79, 99, 1],
+        sageDeep: [141, 60, 92, 1],
+        champagne: [224, 167, 143, 1],
+        bgG1: [246, 189, 211, 0.85],
+        bgG2: [190, 200, 250, 0.86],
+        bgG3: [182, 228, 198, 0.78],
+        bgG4: [253, 212, 168, 0.72],
+        orb1A: [244, 162, 194, 0.78],
+        orb1B: [248, 198, 216, 0.34],
+        orb2A: [164, 178, 248, 0.8],
+        orb2B: [202, 208, 252, 0.34],
+        orb3A: [146, 216, 178, 0.72],
+        orb3B: [188, 232, 206, 0.3],
+        orb4A: [252, 196, 134, 0.66],
+        orb4B: [253, 220, 182, 0.22],
+        veilA: [255, 244, 248, 0.48],
+        veilB: [232, 220, 255, 0.32],
+        navMistTop: [253, 246, 244, 0.78],
+        navMistMid: [253, 246, 244, 0.26],
+        glassGrad1: [255, 255, 255, 0.64],
+        glassGrad2: [255, 244, 248, 0.36],
+        glassGrad3: [234, 236, 255, 0.42],
+        glassBase: [255, 255, 255, 0.14],
+        glassNav1: [255, 255, 255, 0.8],
+        glassNav2: [255, 244, 248, 0.58],
+        glassRim: [255, 255, 255, 0.9],
+        glassRing: [141, 60, 92, 0.09],
+        glassInTop: [255, 255, 255, 0.98],
+        glassInBot: [224, 167, 143, 0.32],
+        glassDrop: [96, 44, 68, 0.16],
+        bevelBorder: [196, 126, 142, 0.32],
+        bevelIn: [255, 255, 255, 0.78],
+        pillBg: [110, 41, 72, 1],
+        pillInk: [255, 249, 246, 1],
+        btnBg: [104, 39, 68, 1],
+        btnInk: [255, 249, 246, 1],
+        btnGlassBg: [255, 250, 252, 0.72],
+        btnGlassBorder: [141, 60, 92, 0.22],
+        tile1: [255, 255, 255, 0.72],
+        tile2: [255, 240, 246, 0.44],
+        tileBorder: [255, 255, 255, 0.9],
+        bokehOpacity: 0.95,
+        grainOpacity: 0.028,
+        mapInvert: 0,
+        stickerGlow: 0,
+      },
+      // 2: Midnight (Velvet obsidian-emerald, twilight indigo & champagne)
+      {
+        ivory: [14, 19, 17, 1],
+        ink: [244, 242, 236, 1],
+        inkMuted: [204, 211, 206, 1],
+        inkSubtle: [173, 184, 177, 1],
+        sageDeep: [216, 198, 166, 1],
+        champagne: [216, 198, 166, 1],
+        bgG1: [44, 72, 56, 0.64],
+        bgG2: [54, 62, 108, 0.58],
+        bgG3: [36, 58, 46, 0.6],
+        bgG4: [168, 140, 96, 0.22],
+        orb1A: [64, 108, 82, 0.58],
+        orb1B: [40, 68, 52, 0.22],
+        orb2A: [94, 104, 168, 0.52],
+        orb2B: [56, 64, 112, 0.2],
+        orb3A: [58, 96, 74, 0.52],
+        orb3B: [36, 58, 46, 0.16],
+        orb4A: [216, 192, 144, 0.28],
+        orb4B: [196, 170, 122, 0.08],
+        veilA: [216, 198, 166, 0.11],
+        veilB: [160, 176, 224, 0.09],
+        navMistTop: [14, 19, 17, 0.84],
+        navMistMid: [14, 19, 17, 0.34],
+        glassGrad1: [34, 44, 39, 0.64],
+        glassGrad2: [20, 26, 23, 0.46],
+        glassGrad3: [28, 32, 48, 0.48],
+        glassBase: [18, 24, 21, 0.38],
+        glassNav1: [30, 38, 34, 0.78],
+        glassNav2: [20, 26, 23, 0.62],
+        glassRim: [216, 198, 166, 0.24],
+        glassRing: [255, 255, 255, 0.06],
+        glassInTop: [255, 255, 255, 0.16],
+        glassInBot: [216, 198, 166, 0.14],
+        glassDrop: [0, 0, 0, 0.52],
+        bevelBorder: [216, 198, 166, 0.24],
+        bevelIn: [255, 255, 255, 0.08],
+        pillBg: [216, 198, 166, 1],
+        pillInk: [18, 23, 20, 1],
+        btnBg: [216, 198, 166, 1],
+        btnInk: [18, 23, 20, 1],
+        btnGlassBg: [255, 255, 255, 0.08],
+        btnGlassBorder: [216, 198, 166, 0.28],
+        tile1: [255, 255, 255, 0.09],
+        tile2: [255, 255, 255, 0.03],
+        tileBorder: [216, 198, 166, 0.22],
+        bokehOpacity: 0.26,
+        grainOpacity: 0.042,
+        mapInvert: 0.92,
+        stickerGlow: 0.24,
+      },
+    ];
+
+    const VAR_MAP = [
+      ["ivory", "--ivory"],
+      ["ink", "--ink"],
+      ["inkMuted", "--ink-muted"],
+      ["inkSubtle", "--ink-subtle"],
+      ["sageDeep", "--sage-deep"],
+      ["champagne", "--champagne"],
+      ["bgG1", "--bg-g1"],
+      ["bgG2", "--bg-g2"],
+      ["bgG3", "--bg-g3"],
+      ["bgG4", "--bg-g4"],
+      ["orb1A", "--orb1-a"],
+      ["orb1B", "--orb1-b"],
+      ["orb2A", "--orb2-a"],
+      ["orb2B", "--orb2-b"],
+      ["orb3A", "--orb3-a"],
+      ["orb3B", "--orb3-b"],
+      ["orb4A", "--orb4-a"],
+      ["orb4B", "--orb4-b"],
+      ["veilA", "--veil-a"],
+      ["veilB", "--veil-b"],
+      ["navMistTop", "--nav-mist-top"],
+      ["navMistMid", "--nav-mist-mid"],
+      ["glassGrad1", "--glass-grad-1"],
+      ["glassGrad2", "--glass-grad-2"],
+      ["glassGrad3", "--glass-grad-3"],
+      ["glassBase", "--glass-base"],
+      ["glassNav1", "--glass-nav-1"],
+      ["glassNav2", "--glass-nav-2"],
+      ["glassRim", "--glass-rim"],
+      ["glassRing", "--glass-ring"],
+      ["glassInTop", "--glass-in-top"],
+      ["glassInBot", "--glass-in-bot"],
+      ["glassDrop", "--glass-drop"],
+      ["bevelBorder", "--bevel-border"],
+      ["bevelIn", "--bevel-in"],
+      ["pillBg", "--pill-bg"],
+      ["pillInk", "--pill-ink"],
+      ["btnBg", "--btn-bg"],
+      ["btnInk", "--btn-ink"],
+      ["btnGlassBg", "--btn-glass-bg"],
+      ["btnGlassBorder", "--btn-glass-border"],
+      ["tile1", "--tile-1"],
+      ["tile2", "--tile-2"],
+      ["tileBorder", "--tile-border"],
+    ];
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function rgbaStr(c1, c2, t) {
+      const r = Math.round(lerp(c1[0], c2[0], t));
+      const g = Math.round(lerp(c1[1], c2[1], t));
+      const b = Math.round(lerp(c1[2], c2[2], t));
+      const a = lerp(c1[3], c2[3], t);
+      return a >= 0.995 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+    }
+
+    function smoothEase(t) {
+      return 0.5 - 0.5 * Math.cos(Math.PI * t);
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function smoothstep(edge0, edge1, x) {
+      const u = clamp01((x - edge0) / (edge1 - edge0));
+      return u * u * (3 - 2 * u);
+    }
+
+    // Perceived relative luminance (0 = black, 1 = white)
+    function relLum(rgb) {
+      const ch = [rgb[0], rgb[1], rgb[2]].map((v) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
       });
-      if (persist) {
-        try {
-          localStorage.setItem(STORAGE_KEY, next);
-        } catch (_) {
-          // ignore storage errors in private mode
+      return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    }
+
+    // Contrast-safe twilight mapping: when crossing between a light mood and a dark mood,
+    // push the background cleanly past muddy mid-gray and flip ink smoothly on the opposite pole.
+    const INK_KEYS = new Set(["ink", "inkMuted", "inkSubtle", "pillInk", "btnInk"]);
+    const SURFACE_KEYS = new Set(["ivory", "bgG1", "bgG2", "bgG3", "bgG4", "glassGrad1", "glassGrad2", "glassGrad3", "glassBase", "glassNav1", "glassNav2", "navMistTop", "navMistMid", "tile1", "tile2"]);
+
+    let lastMetaAt = 0;
+
+    function applyPhase(phase) {
+      const scaled = (((phase % 1) + 1) % 1) * MOODS.length;
+      const i0 = Math.floor(scaled) % MOODS.length;
+      const i1 = (i0 + 1) % MOODS.length;
+      const rawT = scaled - Math.floor(scaled);
+      const m0 = MOODS[i0];
+      const m1 = MOODS[i1];
+
+      const isPolarityCross = Math.abs(relLum(m0.ivory) - relLum(m1.ivory)) > 0.35;
+      // Smooth continuous blend for ambient colors
+      let tBg = smoothEase(rawT);
+      let tInk = smoothEase(rawT);
+
+      if (isPolarityCross) {
+        // Accelerate background gently away from mid-gray right around rawT = 0.5
+        // while keeping ink crisp on the high-contrast opposite side!
+        const goingDark = relLum(m1.ivory) < relLum(m0.ivory);
+        if (goingDark) {
+          // Stay airy dusk up to ~0.42, glide briskly into rich deep evening by ~0.58
+          tBg = smoothstep(0.12, 0.88, rawT);
+          tBg = Math.pow(tBg, 0.82); // dips into deep velvety evening sooner
+          // Keep rich dark ink while light, then glide cleanly into ivory once evening hits
+          tInk = smoothstep(0.30, 0.44, rawT);
+          // Even stronger: slightly darken glass backing during crossing so ivory ink pops effortlessly
+        } else {
+          // Going light (Midnight → Ivory dawn): stay cozy deep night while ivory ink holds,
+          // then bloom swiftly into sunlit morning ivory with dark ink!
+          tBg = smoothstep(0.12, 0.88, rawT);
+          tBg = Math.pow(tBg, 1.35);
+          tInk = smoothstep(0.56, 0.70, rawT);
         }
       }
-      // Keep sliding nav indicator aligned
-      moveNavIndicator(document.querySelector(".nav-link.is-active"), true);
+
+      for (let k = 0; k < VAR_MAP.length; k++) {
+        const [prop, cssVar] = VAR_MAP[k];
+        let t = tBg;
+        if (INK_KEYS.has(prop)) {
+          t = tInk;
+        } else if (prop === "pillBg" || prop === "btnBg") {
+          // Keep pill & button fills high-contrast opposite their ink
+          t = tInk;
+        } else if (SURFACE_KEYS.has(prop)) {
+          t = tBg;
+        }
+        rootStyle.setProperty(cssVar, rgbaStr(m0[prop], m1[prop], t));
+      }
+
+      // Continuous C1 twilight blend (zero step jumps at boundaries!) so frosted cards
+      // gracefully deepen into smoked evening glass or brighten into dawn pearl while
+      // keeping text sharp and WCAG-legible on every single frame.
+      if (isPolarityCross) {
+        const goingDark = relLum(m1.ivory) < relLum(m0.ivory);
+        // Smooth bell curve: 0 at rawT<=0.10, smoothly rises to 1 near 0.42..0.58, 0 at rawT>=0.90
+        const bell = smoothstep(0.10, 0.40, rawT) * (1 - smoothstep(0.60, 0.90, rawT));
+        const mixColor = (baseArr, targetArr, w) => {
+          const r = Math.round(lerp(baseArr[0], targetArr[0], w));
+          const g = Math.round(lerp(baseArr[1], targetArr[1], w));
+          const b = Math.round(lerp(baseArr[2], targetArr[2], w));
+          const a = lerp(baseArr[3], targetArr[3], w);
+          return a >= 0.995 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+        };
+        const blendVar = (prop, cssVar, target) => {
+          const base = [
+            lerp(m0[prop][0], m1[prop][0], INK_KEYS.has(prop) ? tInk : tBg),
+            lerp(m0[prop][1], m1[prop][1], INK_KEYS.has(prop) ? tInk : tBg),
+            lerp(m0[prop][2], m1[prop][2], INK_KEYS.has(prop) ? tInk : tBg),
+            lerp(m0[prop][3], m1[prop][3], INK_KEYS.has(prop) ? tInk : tBg),
+          ];
+          rootStyle.setProperty(cssVar, mixColor(base, target, bell));
+        };
+
+        if (goingDark) {
+          blendVar("glassGrad1", "--glass-grad-1", [26, 32, 34, 0.78]);
+          blendVar("glassGrad2", "--glass-grad-2", [18, 22, 24, 0.72]);
+          blendVar("glassGrad3", "--glass-grad-3", [24, 28, 42, 0.78]);
+          blendVar("glassNav1", "--glass-nav-1", [24, 30, 32, 0.88]);
+          blendVar("glassNav2", "--glass-nav-2", [18, 22, 24, 0.78]);
+          blendVar("ink", "--ink", [244, 242, 236, 1]);
+          blendVar("inkMuted", "--ink-muted", [212, 218, 214, 1]);
+          blendVar("inkSubtle", "--ink-subtle", [184, 194, 188, 1]);
+          blendVar("sageDeep", "--sage-deep", [224, 204, 170, 1]);
+          blendVar("pillBg", "--pill-bg", [224, 204, 170, 1]);
+          blendVar("pillInk", "--pill-ink", [18, 23, 20, 1]);
+          blendVar("btnBg", "--btn-bg", [224, 204, 170, 1]);
+          blendVar("btnInk", "--btn-ink", [18, 23, 20, 1]);
+          blendVar("tile1", "--tile-1", [255, 255, 255, 0.12]);
+          blendVar("tile2", "--tile-2", [255, 255, 255, 0.05]);
+        } else {
+          blendVar("glassGrad1", "--glass-grad-1", [250, 250, 246, 0.84]);
+          blendVar("glassGrad2", "--glass-grad-2", [242, 244, 240, 0.78]);
+          blendVar("glassGrad3", "--glass-grad-3", [234, 238, 246, 0.84]);
+          blendVar("glassNav1", "--glass-nav-1", [252, 252, 249, 0.9]);
+          blendVar("glassNav2", "--glass-nav-2", [244, 245, 242, 0.82]);
+          blendVar("ink", "--ink", [20, 24, 22, 1]);
+          blendVar("inkMuted", "--ink-muted", [64, 73, 68, 1]);
+          blendVar("inkSubtle", "--ink-subtle", [82, 92, 86, 1]);
+          blendVar("sageDeep", "--sage-deep", [59, 82, 66, 1]);
+          blendVar("pillBg", "--pill-bg", [20, 24, 22, 1]);
+          blendVar("pillInk", "--pill-ink", [246, 247, 243, 1]);
+          blendVar("btnBg", "--btn-bg", [20, 24, 22, 1]);
+          blendVar("btnInk", "--btn-ink", [246, 247, 243, 1]);
+          blendVar("tile1", "--tile-1", [255, 255, 255, 0.74]);
+          blendVar("tile2", "--tile-2", [255, 255, 255, 0.44]);
+        }
+      }
+
+      const t = tBg;
+      const bokeh = lerp(m0.bokehOpacity, m1.bokehOpacity, t);
+      const grain = lerp(m0.grainOpacity, m1.grainOpacity, t);
+      const mapInv = lerp(m0.mapInvert, m1.mapInvert, t);
+      const sGlow = lerp(m0.stickerGlow, m1.stickerGlow, t);
+
+      rootStyle.setProperty("--bokeh-opacity", bokeh.toFixed(3));
+      rootStyle.setProperty("--grain-opacity", grain.toFixed(4));
+      rootStyle.setProperty(
+        "--map-filter",
+        mapInv > 0.02
+          ? `invert(${mapInv.toFixed(3)}) hue-rotate(${(mapInv * 195).toFixed(1)}deg) saturate(${lerp(0.78, 0.58, t).toFixed(2)}) brightness(${lerp(0.98, 0.92, t).toFixed(2)})`
+          : "saturate(0.78) contrast(0.98)"
+      );
+      rootStyle.setProperty(
+        "--sticker-glow",
+        sGlow > 0.01 ? `drop-shadow(0 0 22px rgba(216, 198, 166, ${sGlow.toFixed(3)}))` : "none"
+      );
+
+      // Gently harmonize progress bar gradient
+      rootStyle.setProperty(
+        "--progress-grad",
+        `linear-gradient(90deg, ${rgbaStr(m0.sageDeep, m1.sageDeep, t)} 0%, ${rgbaStr(m0.champagne, m1.champagne, t)} 62%, ${rgbaStr(m0.bgG2, m1.bgG2, t)} 100%)`
+      );
+
+      // Update mobile address-bar color cleanly at ~1 Hz
+      const now = performance.now();
+      if (metaTheme && now - lastMetaAt > 900) {
+        lastMetaAt = now;
+        const r = Math.round(lerp(m0.ivory[0], m1.ivory[0], t));
+        const g = Math.round(lerp(m0.ivory[1], m1.ivory[1], t));
+        const b = Math.round(lerp(m0.ivory[2], m1.ivory[2], t));
+        metaTheme.setAttribute("content", `rgb(${r}, ${g}, ${b})`);
+      }
     }
 
-    function setOpen(open) {
-      popover.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
+    // Optional ?phase=0..1 override for deterministic inspection
+    const phaseParam = new URLSearchParams(window.location.search).get("phase");
+    if (phaseParam !== null && !Number.isNaN(parseFloat(phaseParam))) {
+      applyPhase(parseFloat(phaseParam));
+      return;
     }
 
-    // Initialize from pre-paint attribute or default light
-    const initial = document.documentElement.getAttribute("data-theme") || "light";
-    applyTheme(initial, false);
+    const startTime = performance.now();
+    let timerId = null;
 
-    toggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setOpen(popover.hidden);
-    });
+    function tick() {
+      if (document.hidden) return;
+      const elapsed = performance.now() - startTime;
+      applyPhase(elapsed / CYCLE_MS);
+    }
 
-    options.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyTheme(btn.getAttribute("data-theme-choice"), true);
-        setOpen(false);
-        toggle.focus();
-      });
-    });
+    function start() {
+      if (timerId !== null) return;
+      tick();
+      timerId = window.setInterval(tick, UPDATE_INTERVAL_MS);
+    }
 
-    document.addEventListener("click", (e) => {
-      if (!popover.hidden && dock && !dock.contains(e.target)) {
-        setOpen(false);
+    function stop() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
       }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !popover.hidden) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
+    start();
   }
 
   /* ------------------------------------------------------------------
@@ -705,7 +1065,7 @@
   hydrateFromConfig();
   initReveals();
   initCoupleSticker();
-  initThemeSwitcher();
+  initLivingAtmosphere();
   updateScrollEffects();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
