@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Garg Family//Ayushi and Aman Ring Ceremony//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+X-LIC-LOCATION:Asia/Kolkata
+BEGIN:STANDARD
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ayushi-aman-ring-ceremony-20270117@gargfamily.invite
+DTSTAMP:20261219T144500Z
+DTSTART;TZID=Asia/Kolkata:20270117T180000
+DTEND;TZID=Asia/Kolkata:20270117T220000
+SUMMARY:Ayushi & Aman — Ring Ceremony
+DESCRIPTION:Garg Family warmly invites you to celebrate the Ring Ceremony of Ayushi (D/o Mrs. Rachna Garg & Mr. Amit Garg) and Aman (S/o Mrs. Meena Aggarwal & Mr. Mukesh Aggarwal).\n\nTime: 6:00 PM onwards\nDirections: https://maps.app.goo.gl/ZnN8dDv5oktCWCw46
+LOCATION:Golden Star\, Japanese Park\, Rohini Depot-II\, Sector 12\, Rohini\, New Delhi\, Delhi 110085
+URL:https://maps.app.goo.gl/ZnN8dDv5oktCWCw46
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Couple portrait placeholder 2">
+  <defs>
+    <radialGradient id="gLilac2" cx="22%" cy="74%" r="70%">
+      <stop offset="0%" stop-color="#D4D9EF" stop-opacity="0.86"/>
+      <stop offset="56%" stop-color="#E9ECF6" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F6F7F3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gPistachio2" cx="80%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#C9D6BE" stop-opacity="0.86"/>
+      <stop offset="54%" stop-color="#E4ECE0" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#F6F7F3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gChamp" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#EFE9DE" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="#F3F4F0"/>
+  <rect width="800" height="1000" fill="url(#gLilac2)"/>
+  <rect width="800" height="1000" fill="url(#gPistachio2)"/>
+  <rect width="800" height="1000" fill="url(#gChamp)"/>
+
+  <!-- Fine double inset frame -->
+  <rect x="64" y="64" width="672" height="872" rx="18" fill="none" stroke="#3B5242" stroke-opacity="0.22" stroke-width="1.2"/>
+  <rect x="82" y="82" width="636" height="836" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1"/>
+
+  <!-- Delicate single botanical sprig -->
+  <g transform="translate(400, 456)" fill="none" stroke="#3B5242" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round">
+    <path d="M-8 92 C-4 28, 4 -34, 14 -102"/>
+    <path d="M-2 52 C-28 40, -48 22, -58 -2 C-34 2, -16 18, -2 42"/>
+    <path d="M3 16 C32 4, 52 -16, 62 -40 C38 -36, 18 -18, 3 6"/>
+    <path d="M7 -24 C-18 -38, -32 -58, -38 -80 C-18 -74, -4 -56, 7 -32"/>
+    <path d="M12 -64 C32 -76, 44 -92, 48 -110 C30 -104, 18 -88, 12 -70"/>
+  </g>
+
+  <text x="400" y="618" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="36" fill="#141816" fill-opacity="0.76">Second Moment</text>
+  <line x1="358" y1="646" x2="442" y2="646" stroke="#C9BCA6" stroke-opacity="0.8" stroke-width="1.2"/>
+  <text x="400" y="684" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" letter-spacing="4" fill="#434C46">REPLACE WITH COUPLE-2.WEBP</text>
+  <text x="400" y="716" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="1.5" fill="#545E58">Optional — remove 2nd item in config.js if using 1 photo</text>
+</svg>

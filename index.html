@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F7F3" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <title>Ayushi &amp; Aman — Ring Ceremony | 17 January 2027</title>
+    <meta
+      name="description"
+      content="Garg Family warmly invites you to celebrate the Ring Ceremony of Ayushi &amp; Aman on Sunday, 17 January 2027, 6:00 PM onwards at Golden Star, Japanese Park, Rohini."
+    />
+
+    <!-- Favicon (AA circle monogram) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/og-preview.jpg" />
+
+    <!-- Open Graph / WhatsApp Preview (1200×630 JPEG < 500 KB)
+         REPLACE https://YOUR-DOMAIN.com with your live HTTPS domain after deploying! -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ayushi &amp; Aman — Ring Ceremony" />
+    <meta property="og:title" content="Ayushi &amp; Aman — Ring Ceremony" />
+    <meta
+      property="og:description"
+      content="Garg Family invites you · Sunday, 17 January 2027 · 6:00 PM onwards · Golden Star, Japanese Park"
+    />
+    <meta property="og:url" content="https://piyushgoel2808.github.io/ayushi-aman-ring-ceremony/" />
+    <meta property="og:image" content="https://piyushgoel2808.github.io/ayushi-aman-ring-ceremony/assets/og-preview.jpg" />
+    <meta property="og:image:secure_url" content="https://piyushgoel2808.github.io/ayushi-aman-ring-ceremony/assets/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Minimalist glassmorphism Ring Ceremony invitation for Ayushi &amp; Aman on 17 January 2027"
+    />
+
+    <!-- Twitter / X Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ayushi &amp; Aman — Ring Ceremony" />
+    <meta
+      name="twitter:description"
+      content="Garg Family invites you · Sunday, 17 January 2027 · 6:00 PM onwards · Golden Star, Japanese Park"
+    />
+    <meta name="twitter:image" content="https://piyushgoel2808.github.io/ayushi-aman-ring-ceremony/assets/og-preview.jpg" />
+
+    <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Mark JS availability early to avoid flash of hidden reveal elements
+      document.documentElement.classList.add("js-ready");
+    </script>
+  </head>
+
+  <body class="intro-locked">
+    <!-- Skip link for keyboard accessibility -->
+    <a class="skip-link" href="#home">Skip to invitation</a>
+
+    <!-- ================================================================
+         AMBIENT BACKGROUND (fixed sibling so backdrop-filter works everywhere)
+         ================================================================ -->
+    <div class="ambient-canvas" aria-hidden="true">
+      <div class="orb orb-sage"></div>
+      <div class="orb orb-lilac"></div>
+      <div class="orb orb-pistachio"></div>
+      <div class="orb orb-champagne"></div>
+      <div class="bokeh-field">
+        <span class="bokeh-dot b1"></span>
+        <span class="bokeh-dot b2"></span>
+        <span class="bokeh-dot b3"></span>
+        <span class="bokeh-dot b4"></span>
+        <span class="bokeh-dot b5"></span>
+        <span class="bokeh-dot b6"></span>
+        <span class="bokeh-dot b7"></span>
+      </div>
+      <div class="ambient-grain"></div>
+    </div>
+
+    <!-- Scroll progress hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+    </div>
+
+    <!-- ================================================================
+         0. INTRO / LOADER OVERLAY
+         ================================================================ -->
+    <div
+      class="intro-overlay"
+      id="introOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="introLabel"
+    >
+      <div class="intro-content">
+        <div class="monogram-wrap monogram-wrap--intro">
+          <svg
+            class="monogram monogram--draw"
+            viewBox="0 0 120 120"
+            width="132"
+            height="132"
+            role="img"
+            aria-label="AA monogram for Ayushi and Aman"
+          >
+            <circle class="m-ring-outer" cx="60" cy="60" r="54" pathLength="100" />
+            <circle class="m-ring-inner" cx="60" cy="60" r="49" pathLength="100" />
+            <path class="m-stroke m-a-left" d="M31 82 L48 33 L65 82" pathLength="100" />
+            <path class="m-stroke m-a-left-bar" d="M38.5 62 L57.5 62" pathLength="100" />
+            <path class="m-stroke m-a-right" d="M55 82 L72 33 L89 82" pathLength="100" />
+            <path class="m-stroke m-a-right-bar" d="M62.5 62 L81.5 62" pathLength="100" />
+            <circle class="m-dot" cx="60" cy="95" r="2" />
+          </svg>
+        </div>
+
+        <p class="intro-label" id="introLabel" data-bind="introLine">Garg Family invites</p>
+
+        <span class="intro-hairline" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="btn btn-primary intro-btn"
+          id="openInviteBtn"
+          aria-label="Tap to open the invitation"
+        >
+          Tap to open
+        </button>
+
+        <p class="intro-sound-note" id="introSoundNote">
+          Sound starts softly on tap · muted if you prefer
+        </p>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         FLOATING GLASS PILL NAVIGATION
+         ================================================================ -->
+    <header class="nav-shell" aria-label="Primary navigation">
+      <nav class="glass-pill-nav" id="pillNav">
+        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+        <a href="#families" class="nav-link" data-section="families">Families</a>
+        <a href="#date" class="nav-link" data-section="date">Date</a>
+        <a href="#venue" class="nav-link" data-section="venue">Venue</a>
+      </nav>
+    </header>
+
+    <!-- Fixed music control button -->
+    <button
+      type="button"
+      class="music-fab glass-surface"
+      id="musicToggle"
+      aria-label="Play background music"
+      aria-pressed="false"
+      title="Play soft instrumental music"
+    >
+      <svg class="icon-music icon-music--paused" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V6l11-2v12" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="17.5" cy="16" r="2.5" />
+        <line x1="3" y1="3" x2="21" y2="21" class="mute-slash" />
+      </svg>
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+
+    <audio id="bgMusic" loop preload="none" aria-hidden="true"></audio>
+
+    <!-- ================================================================
+         MAIN INVITATION SCROLL EXPERIENCE
+         ================================================================ -->
+    <main id="mainContent">
+      <!-- 1. HERO -->
+      <section class="section hero" id="home" aria-labelledby="heroCouple">
+        <div class="container hero__container">
+          <div class="glass-card hero-card" data-reveal>
+            <div class="monogram-wrap monogram-wrap--hero" aria-hidden="true">
+              <svg class="monogram monogram--hero" viewBox="0 0 120 120" width="76" height="76">
+                <circle class="m-ring-outer" cx="60" cy="60" r="54" pathLength="100" />
+                <circle class="m-ring-inner" cx="60" cy="60" r="49" pathLength="100" />
+                <path class="m-stroke" d="M31 82 L48 33 L65 82" pathLength="100" />
+                <path class="m-stroke" d="M38.5 62 L57.5 62" pathLength="100" />
+                <path class="m-stroke" d="M55 82 L72 33 L89 82" pathLength="100" />
+                <path class="m-stroke" d="M62.5 62 L81.5 62" pathLength="100" />
+                <circle class="m-dot" cx="60" cy="95" r="2" />
+              </svg>
+            </div>
+
+            <p class="eyebrow" data-bind="introLine">Garg Family invites</p>
+
+            <h1 class="hero-names" id="heroCouple">
+              <span class="hero-name" data-bind="brideName">Ayushi</span>
+              <span class="hero-amp" aria-label="and">&amp;</span>
+              <span class="hero-name" data-bind="groomName">Aman</span>
+            </h1>
+
+            <div class="divider-ornament" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="9.5" cy="12" r="5.5" />
+                <circle cx="14.5" cy="12" r="5.5" />
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="hero-event" data-bind="eventTitle">Ring Ceremony</p>
+            <p class="hero-date" data-bind="heroDate">Sunday, 17 January 2027</p>
+          </div>
+
+          <a href="#note" class="scroll-cue" aria-label="Scroll to invitation note">
+            <span class="scroll-cue__label">Scroll</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. INVITATION NOTE (breathes openly on canvas for rhythm & restraint) -->
+      <section class="section section--note" id="note" aria-label="Invitation note">
+        <div class="container container--narrow">
+          <div class="note-block" data-reveal>
+            <svg class="ring-lineart" viewBox="0 0 96 48" width="84" height="42" fill="none" aria-hidden="true">
+              <circle cx="38" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.7" />
+              <circle cx="58" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.7" />
+              <circle cx="38" cy="24" r="13.5" stroke="#C9BCA6" stroke-width="0.65" opacity="0.7" />
+              <circle cx="58" cy="24" r="13.5" stroke="#C9BCA6" stroke-width="0.65" opacity="0.7" />
+            </svg>
+            <p class="note-copy">
+              With love and the blessings of our elders, we invite you to share in the joy as Ayushi and Aman exchange rings and begin a new chapter together. Your presence will make the evening truly complete.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FAMILIES -->
+      <section class="section" id="families" aria-labelledby="familiesHeading">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">With blessings of</p>
+            <h2 class="section-title" id="familiesHeading">The Families</h2>
+          </div>
+
+          <div class="families-grid">
+            <article class="glass-card family-card" data-reveal data-reveal-dir="left">
+              <p class="eyebrow family-card__label">Bride’s family</p>
+              <h3 class="family-card__person" data-bind="brideName">Ayushi</h3>
+              <span class="hairline-short" aria-hidden="true"></span>
+              <p class="family-card__relation" data-bind="brideRelation">
+                D/o Mrs. Rachna Garg &amp; Mr. Amit Garg
+              </p>
+            </article>
+
+            <article class="glass-card family-card" data-reveal data-reveal-dir="right" style="--reveal-delay: 140ms">
+              <p class="eyebrow family-card__label">Groom’s family</p>
+              <h3 class="family-card__person" data-bind="groomName">Aman</h3>
+              <span class="hairline-short" aria-hidden="true"></span>
+              <p class="family-card__relation" data-bind="groomRelation">
+                S/o Mrs. Meena Aggarwal &amp; Mr. Mukesh Aggarwal
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. THE COUPLE -->
+      <section class="section" id="couple" aria-labelledby="coupleHeading">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow">Two hearts, one promise</p>
+            <h2 class="section-title" id="coupleHeading">Ayushi &amp; Aman</h2>
+          </div>
+
+          <div class="couple-gallery" id="coupleGallery">
+            <!-- Populated cleanly from config.js with accessible glass frames & parallax -->
+            <figure class="glass-card photo-frame photo-frame--primary" data-reveal data-parallax="0.06">
+              <div class="photo-frame__viewport">
+                <img
+                  src="assets/photos/couple-1.svg"
+                  alt="Ayushi and Aman — placeholder portrait frame awaiting couple photograph"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="photo-frame__caption">Ayushi &amp; Aman</figcaption>
+            </figure>
+
+            <figure
+              class="glass-card photo-frame photo-frame--secondary"
+              data-reveal
+              data-parallax="-0.05"
+              style="--reveal-delay: 140ms"
+            >
+              <div class="photo-frame__viewport">
+                <img
+                  src="assets/photos/couple-2.svg"
+                  alt="Ayushi and Aman — secondary placeholder portrait frame"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="photo-frame__caption">Together, beginning forever</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. THE DAY -->
+      <section class="section" id="date" aria-labelledby="dateHeading">
+        <div class="container container--narrow">
+          <div class="glass-card date-card" data-reveal>
+            <p class="eyebrow">Save the evening</p>
+            <h2 class="sr-only" id="dateHeading">The Day</h2>
+
+            <div class="date-hero">
+              <span class="date-hero__day" data-bind="displayDay">Sunday</span>
+              <span class="date-hero__numeral">17</span>
+              <span class="date-hero__month">January 2027</span>
+              <span class="date-hero__time" data-bind="displayTime">6:00 PM onwards</span>
+            </div>
+
+            <div class="countdown" id="countdown" aria-live="polite" aria-label="Countdown to the Ring Ceremony">
+              <div class="countdown__unit">
+                <span class="countdown__val" id="cdDays">—</span>
+                <span class="countdown__lbl">Days</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true"></span>
+              <div class="countdown__unit">
+                <span class="countdown__val" id="cdHours">—</span>
+                <span class="countdown__lbl">Hours</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true"></span>
+              <div class="countdown__unit">
+                <span class="countdown__val" id="cdMinutes">—</span>
+                <span class="countdown__lbl">Minutes</span>
+              </div>
+              <span class="countdown__sep" aria-hidden="true"></span>
+              <div class="countdown__unit">
+                <span class="countdown__val" id="cdSeconds">—</span>
+                <span class="countdown__lbl">Seconds</span>
+              </div>
+            </div>
+            <p class="countdown-note" id="countdownNote">Indian Standard Time (IST)</p>
+
+            <!-- Calendar dropdown trigger -->
+            <div class="calendar-control">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="calendarMenuBtn"
+                aria-expanded="false"
+                aria-controls="calendarOptions"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="3" />
+                  <line x1="8" y1="2.5" x2="8" y2="6" />
+                  <line x1="16" y1="2.5" x2="16" y2="6" />
+                  <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                </svg>
+                Add to Calendar
+              </button>
+
+              <div class="calendar-options" id="calendarOptions" hidden>
+                <button type="button" class="btn btn-glass" id="downloadIcsBtn">
+                  Download .ics (Apple / Outlook)
+                </button>
+                <a
+                  class="btn btn-glass"
+                  id="googleCalendarLink"
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ayushi+%26+Aman+%E2%80%94+Ring+Ceremony&amp;dates=20270117T180000/20270117T220000&amp;ctz=Asia/Kolkata&amp;location=Golden+Star,+Japanese+Park,+Rohini+Depot-II,+Sector+12,+Rohini,+New+Delhi+110085"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open in Google Calendar
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. VENUE -->
+      <section class="section" id="venue" aria-labelledby="venueHeading">
+        <div class="container container--narrow">
+          <div class="glass-card venue-card" data-reveal>
+            <p class="eyebrow">The venue</p>
+            <h2 class="section-title venue-card__name" id="venueHeading" data-bind="venueName">
+              Golden Star, Japanese Park
+            </h2>
+            <p class="venue-card__address" data-bind="venueAddress">
+              Rohini Depot-II, Sector 12, Rohini, New Delhi, Delhi 110085
+            </p>
+
+            <div class="map-frame">
+              <iframe
+                id="venueMapFrame"
+                title="Map showing Golden Star, Japanese Park, Rohini, New Delhi"
+                src="https://maps.google.com/maps?q=Golden+Star+Banquets+Sector+12+Rohini+Japanese+Park+New+Delhi+110085&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <p class="venue-card__note" id="venueTravelNote" data-bind="travelNote">
+              Nearest metro: Rohini West (Red Line), Japanese Park side.
+            </p>
+
+            <div class="venue-card__actions">
+              <a
+                class="btn btn-primary"
+                id="directionsBtn"
+                href="https://maps.app.goo.gl/ZnN8dDv5oktCWCw46"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z" />
+                  <circle cx="12" cy="10" r="2.6" />
+                </svg>
+                Get directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CLOSING -->
+      <section class="section section--closing" id="closing" aria-labelledby="closingTitle">
+        <div class="container container--narrow">
+          <div class="closing-block" data-reveal>
+            <div class="monogram-wrap monogram-wrap--closing" aria-hidden="true">
+              <svg class="monogram monogram--small" viewBox="0 0 120 120" width="70" height="70">
+                <circle class="m-ring-outer" cx="60" cy="60" r="54" pathLength="100" />
+                <circle class="m-ring-inner" cx="60" cy="60" r="49" pathLength="100" />
+                <path class="m-stroke" d="M31 82 L48 33 L65 82" pathLength="100" />
+                <path class="m-stroke" d="M38.5 62 L57.5 62" pathLength="100" />
+                <path class="m-stroke" d="M55 82 L72 33 L89 82" pathLength="100" />
+                <path class="m-stroke" d="M62.5 62 L81.5 62" pathLength="100" />
+                <circle class="m-dot" cx="60" cy="95" r="2" />
+              </svg>
+            </div>
+
+            <h2 class="closing-title" id="closingTitle">Thank you for celebrating with us</h2>
+            <p class="closing-signoff">
+              With warmth,<br />
+              <strong data-bind="signOff">Garg Family</strong>
+            </p>
+
+            <!-- Optional RSVP button (toggle or replace number inside config.js) -->
+            <div class="rsvp-wrap" id="rsvpWrap">
+              <a
+                class="btn btn-glass rsvp-btn"
+                id="rsvpBtn"
+                href="https://wa.me/91XXXXXXXXXX"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" />
+                </svg>
+                <span id="rsvpBtnLabel">RSVP on WhatsApp</span>
+              </a>
+              <p class="rsvp-placeholder-hint" id="rsvpHint">
+                REPLACE ME — update <code>rsvp.whatsappNumber</code> in <code>config.js</code> (or set <code>enabled: false</code> to remove)
+              </p>
+            </div>
+
+            <p class="footer-meta" id="musicCredit" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

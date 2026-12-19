@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Couple portrait placeholder 1">
+  <defs>
+    <radialGradient id="gSage" cx="24%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#C7D4BE" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#E7EDE4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F6F7F3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gLilac" cx="80%" cy="76%" r="68%">
+      <stop offset="0%" stop-color="#D2D8EE" stop-opacity="0.82"/>
+      <stop offset="58%" stop-color="#E7EAF5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F6F7F3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gPearl" cx="56%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C9BCA6" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#BFC6C9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3B5242" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="#F2F4EE"/>
+  <rect width="800" height="1000" fill="url(#gSage)"/>
+  <rect width="800" height="1000" fill="url(#gLilac)"/>
+  <rect width="800" height="1000" fill="url(#gPearl)"/>
+
+  <!-- Subtle architectural arch hairline -->
+  <path d="M120 900 V400 A280 280 0 0 1 680 400 V900" fill="none" stroke="url(#gFrame)" stroke-width="1.5"/>
+  <path d="M138 886 V402 A262 262 0 0 1 662 402 V886" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1"/>
+
+  <!-- Intertwined subtle rings -->
+  <g transform="translate(400, 442)" fill="none" stroke-linecap="round">
+    <circle cx="-26" cy="0" r="64" stroke="#3B5242" stroke-opacity="0.34" stroke-width="1.6"/>
+    <circle cx="26" cy="0" r="64" stroke="#141816" stroke-opacity="0.28" stroke-width="1.6"/>
+    <circle cx="-26" cy="0" r="59" stroke="#C9BCA6" stroke-opacity="0.4" stroke-width="0.9"/>
+    <circle cx="26" cy="0" r="59" stroke="#C9BCA6" stroke-opacity="0.4" stroke-width="0.9"/>
+    <path d="M0 -84 L5 -76 L0 -68 L-5 -76 Z" fill="#C9BCA6" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Minimal label -->
+  <text x="400" y="594" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="38" fill="#141816" fill-opacity="0.78">Couple Portrait</text>
+  <line x1="358" y1="622" x2="442" y2="622" stroke="#3B5242" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="400" y="660" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" letter-spacing="4" fill="#434C46">REPLACE WITH COUPLE-1.WEBP</text>
+  <text x="400" y="692" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" letter-spacing="1.5" fill="#545E58">Recommended: 4:5 portrait, ~1200 × 1500 px</text>
+</svg>
