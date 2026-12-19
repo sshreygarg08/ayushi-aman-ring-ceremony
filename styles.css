@@ -1096,33 +1096,160 @@ body.intro-locked .music-fab {
   margin: 0 auto;
 }
 
-.ring-lineart {
-  margin: 0 auto 24px;
-  color: var(--sage-deep);
-  animation: ringsFloat 6.5s ease-in-out infinite alternate;
+/* Inline minimal faceless wedding sticker (130–160px mobile, 170–190px desktop) */
+.couple-sticker {
+  width: clamp(138px, 39vw, 158px);
+  aspect-ratio: 220 / 260;
+  margin: 0 auto 20px;
+  position: relative;
+  display: block;
 }
 
-.js-ready .note-block .ring-draw {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  transition: stroke-dashoffset 1400ms var(--ease-out-expo);
+@media (min-width: 720px) {
+  .couple-sticker {
+    width: 182px;
+    margin-bottom: 24px;
+  }
 }
 
-.js-ready .note-block .ring-draw--delay {
-  transition-delay: 260ms;
+.couple-sticker__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.js-ready .note-block .ring-draw--gold {
-  transition-delay: 420ms;
+/* Seamless 5.4s subtle organic loop (GPU transform & opacity only) */
+.couple-sticker .cs-aman {
+  transform-box: fill-box;
+  transform-origin: 50% 98%;
+  animation: csAmanSway 5.4s ease-in-out infinite;
 }
 
-.js-ready .note-block.is-visible .ring-draw {
-  stroke-dashoffset: 0;
+.couple-sticker .cs-aman-head {
+  transform-box: fill-box;
+  transform-origin: 52% 90%;
+  animation: csAmanHead 5.4s ease-in-out infinite;
 }
 
-@keyframes ringsFloat {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -5px, 0); }
+.couple-sticker .cs-ayushi {
+  transform-box: fill-box;
+  transform-origin: 48% 98%;
+  animation: csAyushiSway 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-ayushi-head {
+  transform-box: fill-box;
+  transform-origin: 48% 90%;
+  animation: csAyushiHead 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-hands {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: csHandsLift 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-dupatta-back {
+  transform-box: fill-box;
+  transform-origin: 12% 4%;
+  animation: csDupattaBack 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-dupatta-front {
+  transform-box: fill-box;
+  transform-origin: 14% 4%;
+  animation: csDupattaFront 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-hair-back {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+  animation: csHairWave 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-ring-sparkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: csRingSparkle 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-mote--1 {
+  animation: csMoteOne 5.4s ease-in-out infinite;
+}
+
+.couple-sticker .cs-mote--2 {
+  animation: csMoteTwo 5.4s ease-in-out infinite;
+}
+
+/* Pause cleanly when scrolled out of view */
+.couple-sticker.is-paused *,
+.couple-sticker.is-paused .cs-aman,
+.couple-sticker.is-paused .cs-ayushi {
+  animation-play-state: paused !important;
+}
+
+@keyframes csAmanSway {
+  0%, 100% { transform: rotate(-1.4deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(1.5deg) translate3d(0.8px, -0.8px, 0); }
+}
+
+@keyframes csAmanHead {
+  0%, 100% { transform: rotate(1.4deg); }
+  48% { transform: rotate(4.2deg) translate3d(0.7px, 0.3px, 0); }
+}
+
+@keyframes csAyushiSway {
+  0%, 100% { transform: rotate(1.4deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(-1.5deg) translate3d(-0.8px, -0.6px, 0); }
+}
+
+@keyframes csAyushiHead {
+  0%, 100% { transform: rotate(-1.4deg); }
+  52% { transform: rotate(-5.2deg) translate3d(-0.8px, 0.5px, 0); }
+}
+
+@keyframes csHandsLift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -2.4px, 0); }
+}
+
+@keyframes csDupattaBack {
+  0%, 100% { transform: rotate(-0.8deg) skewX(0.6deg); }
+  35% { transform: rotate(4.8deg) skewX(-3.2deg); }
+  70% { transform: rotate(-2.4deg) skewX(1.8deg); }
+}
+
+@keyframes csDupattaFront {
+  0%, 100% { transform: rotate(-1.2deg) skewX(1deg); }
+  42% { transform: rotate(6deg) skewX(-4deg); }
+  76% { transform: rotate(-3deg) skewX(2deg); }
+}
+
+@keyframes csHairWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.1deg); }
+}
+
+@keyframes csRingSparkle {
+  0%, 34%, 72%, 100% { opacity: 0; transform: scale(0.35) rotate(0deg); }
+  46% { opacity: 0.95; transform: scale(1.06) rotate(12deg); }
+  54% { opacity: 0.65; transform: scale(0.78) rotate(22deg); }
+  62% { opacity: 0.25; transform: scale(0.5) rotate(30deg); }
+}
+
+@keyframes csMoteOne {
+  0%, 100% { opacity: 0; transform: translate3d(0, 4px, 0); }
+  35% { opacity: 0.65; }
+  70% { opacity: 0.22; transform: translate3d(4px, -16px, 0); }
+  90% { opacity: 0; transform: translate3d(6px, -22px, 0); }
+}
+
+@keyframes csMoteTwo {
+  0%, 18%, 100% { opacity: 0; transform: translate3d(0, 3px, 0); }
+  50% { opacity: 0.58; }
+  85% { opacity: 0; transform: translate3d(-4px, -14px, 0); }
 }
 
 .note-copy {
@@ -1592,11 +1719,22 @@ body.intro-locked .music-fab {
   .hero-card::after,
   .monogram--hero,
   .rings-mini,
-  .ring-lineart,
   .countdown__val.cd-tick,
   .scroll-cue__line::after,
-  .music-bars span {
+  .music-bars span,
+  .couple-sticker *,
+  .couple-sticker .cs-aman,
+  .couple-sticker .cs-ayushi {
     animation: none !important;
+  }
+
+  .couple-sticker .cs-ring-sparkle {
+    opacity: 0.52 !important;
+    transform: scale(0.72) !important;
+  }
+
+  .couple-sticker .cs-mote {
+    opacity: 0 !important;
   }
 
   .nav-indicator {
@@ -1606,11 +1744,6 @@ body.intro-locked .music-fab {
   .js-ready .hero-stagger {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
-  }
-
-  .js-ready .note-block .ring-draw {
-    stroke-dashoffset: 0 !important;
     transition: none !important;
   }
 
