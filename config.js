@@ -53,7 +53,7 @@ window.INVITE_CONFIG = {
       caption: "Ayushi & Aman",
     },
     {
-      src: "assets/photos/2.jpeg",
+      src: "assets/photos/2a.jpeg",
       alt: "Ayushi and Aman together",
       caption: "Together, beginning forever",
     },
