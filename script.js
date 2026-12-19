@@ -314,6 +314,7 @@
   const pillNav = document.getElementById("pillNav");
   const navIndicator = document.getElementById("navIndicator");
   const bokehField = document.getElementById("bokehField");
+  const scrollRings = document.getElementById("scrollRings");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const navSections = navLinks
     .map((link) => document.getElementById(link.getAttribute("data-section")))
@@ -367,6 +368,39 @@
     if (bokehField && !prefersReducedMotion) {
       const bokehShift = Math.min(60, scrollTop * 0.045);
       bokehField.style.transform = `translate3d(0, ${(-bokehShift).toFixed(2)}px, 0)`;
+    }
+
+    // Continuous scroll-linked interlocking rings storytelling journey (0% -> 100%)
+    if (scrollRings && !prefersReducedMotion) {
+      // Smooth S-curve waypoints: [progress, xVw, yVh, rotDeg, scale, opacity]
+      const stops = [
+        [0.00,   0, -18,   0, 1.12, 0.64], // Hero: rises grandly behind crest straight from seal
+        [0.18,  26,  -8,  14, 0.90, 0.56], // Note: glides right behind bokeh, clear of sticker
+        [0.38, -28,   4, -14, 0.94, 0.56], // Families: sweeps left behind glass cards
+        [0.56,  28,   0,  11, 0.92, 0.54], // Couple: drifts right behind portrait frames
+        [0.74, -26,   8, -10, 0.88, 0.52], // Date: gently left behind countdown plaque
+        [0.88,  24,  -6,   8, 0.86, 0.48], // Venue: glides right
+        [1.00,   0, -12,   0, 1.00, 0.64], // Closing: settles symmetrically behind AA keepsake!
+      ];
+      let s0 = stops[0];
+      let s1 = stops[stops.length - 1];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (progress >= stops[i][0] && progress <= stops[i + 1][0]) {
+          s0 = stops[i];
+          s1 = stops[i + 1];
+          break;
+        }
+      }
+      const span = Math.max(0.0001, s1[0] - s0[0]);
+      const localT = (progress - s0[0]) / span;
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * localT);
+      const rx = s0[1] + (s1[1] - s0[1]) * eased;
+      const ry = s0[2] + (s1[2] - s0[2]) * eased;
+      const rot = s0[3] + (s1[3] - s0[3]) * eased;
+      const sc = s0[4] + (s1[4] - s0[4]) * eased;
+      const op = s0[5] + (s1[5] - s0[5]) * eased;
+      scrollRings.style.transform = `translate3d(${rx.toFixed(2)}vw, ${ry.toFixed(2)}vh, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      scrollRings.style.opacity = op.toFixed(3);
     }
 
     // Active section highlight (with bottom-of-page fallback for final section)

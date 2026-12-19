@@ -97,13 +97,83 @@
       <div class="ambient-grain"></div>
     </div>
 
+    <!-- Continuous scroll-linked interlocking rings storytelling layer
+         (sits above ambient bokeh, behind frosted glass cards so they refract through glass!) -->
+    <div class="scroll-rings-layer" aria-hidden="true">
+      <div class="scroll-rings" id="scrollRings">
+        <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringChampagne" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF7E6" />
+              <stop offset="32%" stop-color="#DFC496" />
+              <stop offset="68%" stop-color="#B89968" />
+              <stop offset="100%" stop-color="#F2E2C4" />
+            </linearGradient>
+            <linearGradient id="ringPlatinum" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="35%" stop-color="#DDE2E6" />
+              <stop offset="70%" stop-color="#9CA6AD" />
+              <stop offset="100%" stop-color="#F1F4F6" />
+            </linearGradient>
+            <radialGradient id="ringHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#DFC496" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#DFC496" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="diamondSpark" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+              <stop offset="40%" stop-color="#FFF3D6" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#DFC496" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Soft luminous aura -->
+          <ellipse cx="130" cy="94" rx="112" ry="74" fill="url(#ringHalo)" />
+
+          <!-- Left ring (Platinum / Silver) -->
+          <g transform="rotate(-14 102 98)">
+            <circle cx="102" cy="98" r="48" stroke="url(#ringPlatinum)" stroke-width="6.2" opacity="0.9" />
+            <circle cx="102" cy="98" r="44.2" stroke="#FFFFFF" stroke-width="0.9" opacity="0.72" />
+            <!-- Solitaire setting -->
+            <path d="M95 50 L102 38 L109 50 L102 54 Z" fill="#FFFFFF" stroke="#B8C2C9" stroke-width="0.8" />
+            <path d="M97 44 L102 38 L107 44 L102 50 Z" fill="#F0F5FF" opacity="0.9" />
+          </g>
+
+          <!-- Right ring (Warm Champagne Gold) -->
+          <g transform="rotate(14 158 98)">
+            <circle cx="158" cy="98" r="48" stroke="url(#ringChampagne)" stroke-width="6.6" opacity="0.92" />
+            <circle cx="158" cy="98" r="44" stroke="#FFF6E2" stroke-width="1" opacity="0.76" />
+            <!-- Solitaire setting -->
+            <path d="M150 50 L158 36 L166 50 L158 55 Z" fill="#FFFDF7" stroke="#C9AE82" stroke-width="0.8" />
+            <path d="M152.5 43.5 L158 36 L163.5 43.5 L158 50 Z" fill="#FFF2D6" opacity="0.92" />
+          </g>
+
+          <!-- Interlock front arc so the two rings genuinely link through each other -->
+          <g transform="rotate(-14 102 98)">
+            <path d="M138 66 A48 48 0 0 1 138 130" stroke="url(#ringPlatinum)" stroke-width="6.2" stroke-linecap="round" opacity="0.94" />
+            <path d="M136 69 A44.2 44.2 0 0 1 136 127" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.75" />
+          </g>
+
+          <!-- Subtle diamond glint -->
+          <g class="scroll-rings__glint" transform="translate(158, 38)">
+            <circle cx="0" cy="0" r="18" fill="url(#diamondSpark)" />
+            <path d="M0 -13 L1.5 -1.8 L13 0 L1.5 1.8 L0 13 L-1.5 1.8 L-13 0 L-1.5 -1.8 Z" fill="#FFFFFF" />
+          </g>
+          <g class="scroll-rings__glint scroll-rings__glint--2" transform="translate(92, 42)">
+            <circle cx="0" cy="0" r="13" fill="url(#diamondSpark)" />
+            <path d="M0 -9.5 L1.1 -1.3 L9.5 0 L1.1 1.3 L0 9.5 L-1.1 1.3 L-9.5 0 L-1.1 -1.3 Z" fill="#FFFFFF" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
     <!-- Scroll progress hairline -->
     <div class="scroll-progress" aria-hidden="true">
       <span class="scroll-progress__bar" id="scrollProgressBar"></span>
     </div>
 
     <!-- ================================================================
-         0. INTRO / LOADER OVERLAY
+         0. INTRO — FROSTED-VELLUM ENVELOPE & GLOWING RING WAX SEAL
          ================================================================ -->
     <div
       class="intro-overlay"
@@ -112,13 +182,34 @@
       aria-modal="true"
       aria-labelledby="introLabel"
     >
+      <!-- Sculpted translucent envelope flaps that gracefully glide apart on tap -->
+      <div class="env-flap env-flap--left" aria-hidden="true"></div>
+      <div class="env-flap env-flap--right" aria-hidden="true"></div>
+      <div class="env-flap env-flap--top" aria-hidden="true"></div>
+      <div class="env-seam" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+          <path d="M0 0 L50 50 L100 0" stroke="url(#envGold)" stroke-width="0.32" vector-effect="non-scaling-stroke" />
+          <path d="M0 100 L50 50 L100 100" stroke="url(#envGold)" stroke-width="0.28" opacity="0.72" vector-effect="non-scaling-stroke" />
+          <defs>
+            <linearGradient id="envGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C9BCA6" stop-opacity="0.25" />
+              <stop offset="50%" stop-color="#E5CFA6" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#C9BCA6" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Subtle opening shimmer burst behind wax seal -->
+      <div class="seal-flash" aria-hidden="true"></div>
+
       <div class="intro-content">
         <div class="monogram-wrap monogram-wrap--intro">
           <svg
             class="monogram monogram--draw"
             viewBox="0 0 120 120"
-            width="132"
-            height="132"
+            width="78"
+            height="78"
             role="img"
             aria-label="AA monogram for Ayushi and Aman"
           >
@@ -134,17 +225,52 @@
 
         <p class="intro-label" id="introLabel" data-bind="introLine">Garg Family invites</p>
 
-        <span class="intro-hairline" aria-hidden="true"></span>
-
+        <!-- Glowing Embossed Champagne Wax Seal with Interlocking Rings -->
         <button
           type="button"
-          class="btn btn-primary intro-btn"
+          class="wax-seal intro-btn"
           id="openInviteBtn"
           aria-label="Tap to open the invitation"
         >
-          Tap to open
+          <span class="wax-seal__aura" aria-hidden="true"></span>
+          <span class="wax-seal__disc" aria-hidden="true">
+            <svg viewBox="0 0 112 112" width="112" height="112" fill="none">
+              <defs>
+                <radialGradient id="waxFill" cx="38%" cy="32%" r="72%">
+                  <stop offset="0%" stop-color="#FFF7E6" />
+                  <stop offset="42%" stop-color="#E7CFA3" />
+                  <stop offset="78%" stop-color="#C8A977" />
+                  <stop offset="100%" stop-color="#A88959" />
+                </radialGradient>
+                <radialGradient id="waxRim" cx="50%" cy="50%" r="50%">
+                  <stop offset="74%" stop-color="#B0905F" stop-opacity="0" />
+                  <stop offset="90%" stop-color="#8C6E42" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#FFF5DE" stop-opacity="0.5" />
+                </radialGradient>
+              </defs>
+              <!-- Soft organic scalloped wax edge -->
+              <path
+                d="M56 5 C65 4 74 8 82 14 C91 20 100 28 103 38 C107 49 107 62 102 72 C97 83 89 93 78 99 C68 105 55 107 44 104 C33 101 22 95 15 85 C8 75 5 63 6 51 C7 39 12 27 21 19 C30 11 43 6 56 5 Z"
+                fill="url(#waxFill)"
+              />
+              <circle cx="56" cy="56" r="46" fill="url(#waxRim)" />
+              <circle cx="56" cy="56" r="39" stroke="#FFF4DC" stroke-opacity="0.68" stroke-width="1.1" />
+              <circle cx="56" cy="56" r="35.5" stroke="#8F7146" stroke-opacity="0.32" stroke-width="0.9" />
+              <!-- Embossed interlocking engagement rings inside seal -->
+              <g transform="translate(56, 56)">
+                <circle cx="-9.5" cy="2.5" r="13.5" stroke="#FFF9ED" stroke-width="2.1" opacity="0.95" />
+                <circle cx="-9.5" cy="2.5" r="13.5" stroke="#8C6E42" stroke-width="0.6" opacity="0.45" />
+                <circle cx="9.5" cy="2.5" r="13.5" stroke="#FFF9ED" stroke-width="2.1" opacity="0.95" />
+                <circle cx="9.5" cy="2.5" r="13.5" stroke="#8C6E42" stroke-width="0.6" opacity="0.45" />
+                <!-- Tiny solitaire crowns -->
+                <path d="M-12.5 -11 L-9.5 -15 L-6.5 -11 L-9.5 -9 Z" fill="#FFFFFF" />
+                <path d="M6.5 -11 L9.5 -15 L12.5 -11 L9.5 -9 Z" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </span>
         </button>
 
+        <p class="intro-tap-cue">Tap to open</p>
         <p class="intro-sound-note" id="introSoundNote">
           Music starts softly on tap · mute anytime
         </p>
