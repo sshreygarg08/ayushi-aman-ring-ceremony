@@ -625,11 +625,87 @@
   }
 
   /* ------------------------------------------------------------------
+     9. Theme Switcher (Light / Dark / Colorful) with localStorage persistence
+     ------------------------------------------------------------------ */
+  function initThemeSwitcher() {
+    const STORAGE_KEY = "aa_invite_theme";
+    const THEME_META = {
+      light: { color: "#F6F7F3", scheme: "light" },
+      dark: { color: "#0E1311", scheme: "dark" },
+      colorful: { color: "#FDF7F5", scheme: "light" },
+    };
+
+    const dock = document.getElementById("themeDock");
+    const toggle = document.getElementById("themeToggle");
+    const popover = document.getElementById("themePopover");
+    const options = Array.from(document.querySelectorAll("[data-theme-choice]"));
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (!toggle || !popover || !options.length) return;
+
+    function applyTheme(theme, persist) {
+      const next = Object.prototype.hasOwnProperty.call(THEME_META, theme) ? theme : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      if (metaTheme) metaTheme.setAttribute("content", THEME_META[next].color);
+      if (metaScheme) metaScheme.setAttribute("content", THEME_META[next].scheme);
+      options.forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-theme-choice") === next;
+        btn.setAttribute("aria-checked", String(isCurrent));
+      });
+      if (persist) {
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (_) {
+          // ignore storage errors in private mode
+        }
+      }
+      // Keep sliding nav indicator aligned
+      moveNavIndicator(document.querySelector(".nav-link.is-active"), true);
+    }
+
+    function setOpen(open) {
+      popover.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    // Initialize from pre-paint attribute or default light
+    const initial = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(initial, false);
+
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(popover.hidden);
+    });
+
+    options.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.getAttribute("data-theme-choice"), true);
+        setOpen(false);
+        toggle.focus();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!popover.hidden && dock && !dock.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !popover.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   hydrateFromConfig();
   initReveals();
   initCoupleSticker();
+  initThemeSwitcher();
   updateScrollEffects();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
