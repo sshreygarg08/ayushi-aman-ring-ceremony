@@ -48,14 +48,13 @@ window.INVITE_CONFIG = {
   // and update the `src` values below.
   photos: [
     {
-      src: "1.jpeg",
-      alt: "Ayushi and Aman — placeholder portrait frame awaiting couple photograph",
+      src: "assets/photos/1.jpeg",
+      alt: "Ayushi and Aman",
       caption: "Ayushi & Aman",
-      // Optional fallback format note in README.md
     },
     {
-      src: "2.jpeg",
-      alt: "Ayushi and Aman — secondary placeholder portrait frame",
+      src: "assets/photos/2.jpeg",
+      alt: "Ayushi and Aman together",
       caption: "Together, beginning forever",
     },
   ],
