@@ -243,11 +243,15 @@
       tryPlayMusic();
     }
 
-    // Trigger reveal for hero card gently after overlay starts lifting
+    // Trigger choreographed hero reveal gently after overlay starts lifting
     setTimeout(() => {
       const heroCard = document.querySelector(".hero-card");
-      if (heroCard) heroCard.classList.add("is-visible");
-    }, 180);
+      if (heroCard) {
+        heroCard.classList.add("is-visible");
+        heroCard.classList.add("is-opened");
+      }
+      moveNavIndicator(document.querySelector(".nav-link.is-active"));
+    }, 160);
 
     // Move keyboard focus safely to main content
     const main = document.getElementById("home");
@@ -307,12 +311,40 @@
      5. Scroll Progress Hairline, Active Pill Nav & Subtle Parallax
      ------------------------------------------------------------------ */
   const progressBar = document.getElementById("scrollProgressBar");
+  const pillNav = document.getElementById("pillNav");
+  const navIndicator = document.getElementById("navIndicator");
+  const bokehField = document.getElementById("bokehField");
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const navSections = navLinks
     .map((link) => document.getElementById(link.getAttribute("data-section")))
     .filter(Boolean);
 
+  function moveNavIndicator(activeLink) {
+    if (!pillNav || !navIndicator || !activeLink) return;
+    const width = activeLink.offsetWidth;
+    const left = activeLink.offsetLeft;
+    if (!width) return;
+    pillNav.classList.add("has-indicator");
+    navIndicator.style.width = `${width}px`;
+    navIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
+    navIndicator.classList.add("is-ready");
+  }
+
+  // Interactive cursor-light sheen on glass cards (desktop pointers only)
+  if (!prefersReducedMotion && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".glass-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        card.style.setProperty("--my", `${y.toFixed(1)}%`);
+      }, { passive: true });
+    });
+  }
+
   let ticking = false;
+  let lastActiveId = "";
 
   function updateScrollEffects() {
     ticking = false;
@@ -322,6 +354,12 @@
 
     if (progressBar) {
       progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    // Subtle scroll-linked depth drift on the bokeh particle field
+    if (bokehField && !prefersReducedMotion) {
+      const bokehShift = Math.min(60, scrollTop * 0.045);
+      bokehField.style.transform = `translate3d(0, ${(-bokehShift).toFixed(2)}px, 0)`;
     }
 
     // Active section highlight (with bottom-of-page fallback for final section)
@@ -337,15 +375,21 @@
         }
       }
     }
+    let activeEl = null;
     navLinks.forEach((link) => {
       const isMatch = link.getAttribute("data-section") === activeId;
       link.classList.toggle("is-active", isMatch);
       if (isMatch) {
+        activeEl = link;
         link.setAttribute("aria-current", "location");
       } else {
         link.removeAttribute("aria-current");
       }
     });
+    if (activeEl && activeId !== lastActiveId) {
+      lastActiveId = activeId;
+      moveNavIndicator(activeEl);
+    }
 
     // Subtle GPU transform parallax on couple photo frames (desktop & non-reduced-motion)
     if (!prefersReducedMotion && window.innerWidth >= 720) {
@@ -368,7 +412,10 @@
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    lastActiveId = "";
+    onScroll();
+  }, { passive: true });
 
   /* ------------------------------------------------------------------
      6. Live IST Countdown to 17 January 2027, 6:00 PM IST
@@ -385,13 +432,24 @@
     return String(n).padStart(2, "0");
   }
 
+  function setCountdownValue(el, nextText) {
+    if (!el || el.textContent === nextText) return;
+    const hadPrevious = el.textContent !== "—" && el.textContent !== "";
+    el.textContent = nextText;
+    if (hadPrevious && !prefersReducedMotion) {
+      el.classList.remove("cd-tick");
+      void el.offsetWidth;
+      el.classList.add("cd-tick");
+    }
+  }
+
   function tickCountdown() {
     const diff = targetMs - Date.now();
     if (diff <= 0) {
-      if (cdDays) cdDays.textContent = "00";
-      if (cdHours) cdHours.textContent = "00";
-      if (cdMinutes) cdMinutes.textContent = "00";
-      if (cdSeconds) cdSeconds.textContent = "00";
+      setCountdownValue(cdDays, "00");
+      setCountdownValue(cdHours, "00");
+      setCountdownValue(cdMinutes, "00");
+      setCountdownValue(cdSeconds, "00");
       if (cdNote) cdNote.textContent = "The celebration is here";
       return false;
     }
@@ -402,10 +460,10 @@
     const mins = Math.floor((totalSec % 3600) / 60);
     const secs = totalSec % 60;
 
-    if (cdDays) cdDays.textContent = String(days);
-    if (cdHours) cdHours.textContent = pad(hours);
-    if (cdMinutes) cdMinutes.textContent = pad(mins);
-    if (cdSeconds) cdSeconds.textContent = pad(secs);
+    setCountdownValue(cdDays, String(days));
+    setCountdownValue(cdHours, pad(hours));
+    setCountdownValue(cdMinutes, pad(mins));
+    setCountdownValue(cdSeconds, pad(secs));
     return true;
   }
 
@@ -539,6 +597,11 @@
   hydrateFromConfig();
   initReveals();
   updateScrollEffects();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      moveNavIndicator(document.querySelector(".nav-link.is-active"));
+    });
+  }
 
   if (tickCountdown()) {
     setInterval(tickCountdown, 1000);

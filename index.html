@@ -73,7 +73,8 @@
       <div class="orb orb-lilac"></div>
       <div class="orb orb-pistachio"></div>
       <div class="orb orb-champagne"></div>
-      <div class="bokeh-field">
+      <div class="ambient-veil"></div>
+      <div class="bokeh-field" id="bokehField">
         <span class="bokeh-dot b1"></span>
         <span class="bokeh-dot b2"></span>
         <span class="bokeh-dot b3"></span>
@@ -81,6 +82,17 @@
         <span class="bokeh-dot b5"></span>
         <span class="bokeh-dot b6"></span>
         <span class="bokeh-dot b7"></span>
+        <span class="bokeh-dot b8"></span>
+        <span class="bokeh-dot b9"></span>
+        <span class="bokeh-dot b10"></span>
+        <span class="bokeh-dot b11"></span>
+        <span class="bokeh-dot b12"></span>
+        <span class="bokeh-dot b13"></span>
+        <span class="bokeh-dot b14"></span>
+        <span class="bokeh-dot b15"></span>
+        <span class="bokeh-dot b16"></span>
+        <span class="bokeh-dot b17"></span>
+        <span class="bokeh-dot b18"></span>
       </div>
       <div class="ambient-grain"></div>
     </div>
@@ -144,6 +156,7 @@
          ================================================================ -->
     <header class="nav-shell" aria-label="Primary navigation">
       <nav class="glass-pill-nav" id="pillNav">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
         <a href="#home" class="nav-link is-active" data-section="home">Home</a>
         <a href="#families" class="nav-link" data-section="families">Families</a>
         <a href="#couple" class="nav-link" data-section="couple">Couple</a>
@@ -186,33 +199,33 @@
               <svg class="monogram monogram--hero" viewBox="0 0 120 120" width="76" height="76">
                 <circle class="m-ring-outer" cx="60" cy="60" r="54" pathLength="100" />
                 <circle class="m-ring-inner" cx="60" cy="60" r="49" pathLength="100" />
-                <path class="m-stroke" d="M31 82 L48 33 L65 82" pathLength="100" />
-                <path class="m-stroke" d="M38.5 62 L57.5 62" pathLength="100" />
-                <path class="m-stroke" d="M55 82 L72 33 L89 82" pathLength="100" />
-                <path class="m-stroke" d="M62.5 62 L81.5 62" pathLength="100" />
+                <path class="m-stroke m-a-left" d="M31 82 L48 33 L65 82" pathLength="100" />
+                <path class="m-stroke m-a-left-bar" d="M38.5 62 L57.5 62" pathLength="100" />
+                <path class="m-stroke m-a-right" d="M55 82 L72 33 L89 82" pathLength="100" />
+                <path class="m-stroke m-a-right-bar" d="M62.5 62 L81.5 62" pathLength="100" />
                 <circle class="m-dot" cx="60" cy="95" r="2" />
               </svg>
             </div>
 
-            <p class="eyebrow" data-bind="introLine">Garg Family invites</p>
+            <p class="eyebrow hero-stagger" style="--stagger: 1" data-bind="introLine">Garg Family invites</p>
 
-            <h1 class="hero-names" id="heroCouple">
+            <h1 class="hero-names hero-stagger" style="--stagger: 2" id="heroCouple">
               <span class="hero-name" data-bind="brideName">Ayushi</span>
               <span class="hero-amp" aria-label="and">&amp;</span>
               <span class="hero-name" data-bind="groomName">Aman</span>
             </h1>
 
-            <div class="divider-ornament" aria-hidden="true">
+            <div class="divider-ornament hero-stagger" style="--stagger: 3" aria-hidden="true">
               <span></span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2">
+              <svg class="rings-mini" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2">
                 <circle cx="9.5" cy="12" r="5.5" />
                 <circle cx="14.5" cy="12" r="5.5" />
               </svg>
               <span></span>
             </div>
 
-            <p class="hero-event" data-bind="eventTitle">Ring Ceremony</p>
-            <p class="hero-date" data-bind="heroDate">Sunday, 17 January 2027</p>
+            <p class="hero-event hero-stagger" style="--stagger: 4" data-bind="eventTitle">Ring Ceremony</p>
+            <p class="hero-date hero-stagger" style="--stagger: 5" data-bind="heroDate">Sunday, 17 January 2027</p>
           </div>
 
           <a href="#note" class="scroll-cue" aria-label="Scroll to invitation note">
@@ -227,10 +240,10 @@
         <div class="container container--narrow">
           <div class="note-block" data-reveal>
             <svg class="ring-lineart" viewBox="0 0 96 48" width="84" height="42" fill="none" aria-hidden="true">
-              <circle cx="38" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.7" />
-              <circle cx="58" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.7" />
-              <circle cx="38" cy="24" r="13.5" stroke="#C9BCA6" stroke-width="0.65" opacity="0.7" />
-              <circle cx="58" cy="24" r="13.5" stroke="#C9BCA6" stroke-width="0.65" opacity="0.7" />
+              <circle class="ring-draw" cx="38" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.78" pathLength="100" />
+              <circle class="ring-draw ring-draw--delay" cx="58" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.78" pathLength="100" />
+              <circle class="ring-draw ring-draw--gold" cx="38" cy="24" r="13.5" stroke="#C9BCA6" stroke-width="0.7" opacity="0.78" pathLength="100" />
+              <circle class="ring-draw ring-draw--gold ring-draw--delay" cx="58" cy="24" r="13.5" stroke="#C9BCA6" stroke-width="0.7" opacity="0.78" pathLength="100" />
             </svg>
             <p class="note-copy">
               With love and the blessings of our elders, we invite you to share in the joy as Ayushi and Aman exchange rings and begin a new chapter together. Your presence will make the evening truly complete.
