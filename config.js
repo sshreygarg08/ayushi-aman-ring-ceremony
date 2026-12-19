@@ -48,13 +48,13 @@ window.INVITE_CONFIG = {
   // and update the `src` values below.
   photos: [
     {
-      src: "assets/photos/couple-1.svg",
+      src: "1.jpeg",
       alt: "Ayushi and Aman — placeholder portrait frame awaiting couple photograph",
       caption: "Ayushi & Aman",
       // Optional fallback format note in README.md
     },
     {
-      src: "assets/photos/couple-2.svg",
+      src: "2.jpeg",
       alt: "Ayushi and Aman — secondary placeholder portrait frame",
       caption: "Together, beginning forever",
     },
@@ -76,13 +76,13 @@ window.INVITE_CONFIG = {
   // REPLACE ME: Enter digits only with country code (e.g., "919876543210").
   rsvp: {
     enabled: true,
-    whatsappNumber: "91XXXXXXXXXX", // <-- REPLACE ME
-    label: "RSVP on WhatsApp",
+    whatsappNumber: "9899196991",
+    label: "Contact on WhatsApp",
     message:
       "Hello Garg Family! We would be delighted to join Ayushi & Aman's Ring Ceremony on Sunday, 17 January 2027.",
-    isPlaceholder: true, // Set to false after replacing the number above
+    isPlaceholder: false,
   },
 
   // Public URL used in generated calendar descriptions
-  siteUrl: "https://piyushgoel2808.github.io/ayushi-aman-ring-ceremony/",
+  siteUrl: "https://sshreygarg08.github.io/ayushi-aman-ring-ceremony/",
 };
