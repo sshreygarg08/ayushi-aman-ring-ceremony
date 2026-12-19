@@ -1,3 +1,22 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Private source photos, AI pipeline outputs, models & caches
+abc/
+.venv/
+assets/source/
+blender/out/
+models/
+model_cache/
+outputs/
+__pycache__/
+*.pyc
+*.npy
+*.npz
+*.pkl
+*.onnx
+*.safetensors
+*.ckpt
+*.pt
+*.pth

@@ -600,10 +600,36 @@
   }
 
   /* ------------------------------------------------------------------
+     8. Inline Couple Sticker — Pause When Out of View & Respect Reduced Motion
+     ------------------------------------------------------------------ */
+  function initCoupleSticker() {
+    const sticker = document.getElementById("coupleSticker");
+    if (!sticker) return;
+
+    if (prefersReducedMotion) {
+      sticker.classList.add("is-paused");
+      return;
+    }
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          sticker.classList.toggle("is-paused", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0.05, rootMargin: "80px 0px" }
+    );
+    obs.observe(sticker);
+  }
+
+  /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   hydrateFromConfig();
   initReveals();
+  initCoupleSticker();
   updateScrollEffects();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
