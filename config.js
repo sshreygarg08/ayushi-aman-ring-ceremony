@@ -75,7 +75,7 @@ window.INVITE_CONFIG = {
   // REPLACE ME: Enter digits only with country code (e.g., "919876543210").
   rsvp: {
     enabled: true,
-    whatsappNumber: "9899196991",
+    whatsappNumber: "919899196991",
     label: "Contact on WhatsApp",
     message:
       "Hello Garg Family! We would be delighted to join Ayushi & Aman's Ring Ceremony on Sunday, 17 January 2027.",

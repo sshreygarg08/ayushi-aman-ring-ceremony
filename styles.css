@@ -84,7 +84,7 @@ main {
 
 body.intro-locked {
   overflow: hidden;
-  touch-action: none;
+  overscroll-behavior: none;
 }
 
 img,
@@ -170,6 +170,12 @@ code {
   filter: blur(64px);
   will-change: transform;
   transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 719px) {
+  .orb {
+    filter: blur(24px);
+  }
 }
 
 .orb-sage {
@@ -334,6 +340,8 @@ code {
   place-items: center;
   padding: 24px;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   background:
     radial-gradient(ellipse 80% 65% at 22% 18%, rgba(220, 229, 214, 0.92), transparent 65%),
     radial-gradient(ellipse 75% 60% at 82% 76%, rgba(220, 224, 240, 0.88), transparent 65%),
@@ -517,10 +525,10 @@ body.intro-locked .nav-shell {
 /* Expand touch target slightly on mobile while staying visually compact */
 @media (max-width: 420px) {
   .nav-link {
-    min-height: 38px;
-    padding: 0 10.5px;
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 9.8px;
+    letter-spacing: 0.05em;
   }
 }
 
@@ -664,6 +672,7 @@ body.intro-locked .music-fab {
 .section {
   position: relative;
   padding: clamp(68px, 11vh, 116px) 0;
+  scroll-margin-top: 76px;
 }
 
 .eyebrow {
@@ -1249,6 +1258,10 @@ body.intro-locked .music-fab {
 .js-ready [data-reveal].is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.js-ready .photo-frame[data-parallax].is-parallax-ready {
+  transition: none;
 }
 
 /* ==========================================================================

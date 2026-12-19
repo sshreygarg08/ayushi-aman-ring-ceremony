@@ -257,11 +257,14 @@
     }
   }
 
-  if (openInviteBtn) {
-    openInviteBtn.addEventListener("click", openInvitation);
-  }
   if (introOverlay) {
     introOverlay.addEventListener("click", openInvitation);
+    introOverlay.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openInvitation();
+      }
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -285,6 +288,12 @@
             return;
           }
           entry.target.classList.add("is-visible");
+          if (entry.target.hasAttribute("data-parallax")) {
+            const delayMs = parseFloat(entry.target.style.getPropertyValue("--reveal-delay")) || 0;
+            setTimeout(() => {
+              entry.target.classList.add("is-parallax-ready");
+            }, 900 + delayMs);
+          }
           obs.unobserve(entry.target);
         });
       },
@@ -315,12 +324,17 @@
       progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
     }
 
-    // Active section highlight
+    // Active section highlight (with bottom-of-page fallback for final section)
+    const isNearBottom = scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 24;
     const probe = scrollTop + window.innerHeight * 0.34;
     let activeId = navSections[0]?.id || "home";
-    for (const sec of navSections) {
-      if (sec.offsetTop <= probe) {
-        activeId = sec.id;
+    if (isNearBottom && navSections.length > 0) {
+      activeId = navSections[navSections.length - 1].id;
+    } else {
+      for (const sec of navSections) {
+        if (sec.offsetTop <= probe) {
+          activeId = sec.id;
+        }
       }
     }
     navLinks.forEach((link) => {
@@ -336,7 +350,7 @@
     // Subtle GPU transform parallax on couple photo frames (desktop & non-reduced-motion)
     if (!prefersReducedMotion && window.innerWidth >= 720) {
       const vh = window.innerHeight;
-      document.querySelectorAll("[data-parallax]").forEach((el) => {
+      document.querySelectorAll("[data-parallax].is-parallax-ready").forEach((el) => {
         const factor = parseFloat(el.getAttribute("data-parallax")) || 0;
         const rect = el.getBoundingClientRect();
         const offsetFromCenter = rect.top + rect.height / 2 - vh / 2;
