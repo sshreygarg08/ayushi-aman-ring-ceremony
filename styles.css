@@ -260,6 +260,24 @@ code {
   animation: driftChampagne 19s ease-in-out infinite alternate;
 }
 
+/* Blind-embossed / embroidered botanical cotton stationery wallpaper */
+.ambient-emboss {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/botanical/embossed-floral.webp");
+  background-repeat: repeat;
+  background-size: 290px 290px;
+  mix-blend-mode: soft-light;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+@media (min-width: 720px) {
+  .ambient-emboss {
+    background-size: 360px 360px;
+  }
+}
+
 /* Slow pearl-silver light veil sweeping behind frosted glass */
 .ambient-veil {
   position: absolute;
@@ -1340,7 +1358,125 @@ body.intro-locked .music-fab {
   margin: 0 auto;
 }
 
-/* Inline minimal faceless wedding sticker (130–160px mobile, 170–190px desktop) */
+/* Botanical S-curve garland divider between major sections */
+.botanical-divider {
+  position: relative;
+  z-index: 2;
+  width: min(86vw, 520px);
+  margin: -18px auto;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.botanical-divider img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(20, 24, 22, 0.08));
+}
+
+/* Shadow-box 2D storybook couple frame (frame sits IN FRONT of video!) */
+.storybook-stage {
+  position: relative;
+  width: min(86vw, 336px);
+  aspect-ratio: 720 / 975;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 24px 44px rgba(20, 24, 22, 0.22));
+}
+
+@media (min-width: 720px) {
+  .storybook-stage {
+    width: 384px;
+    margin-bottom: 28px;
+  }
+}
+
+.storybook-window {
+  position: absolute;
+  left: 13.47%;
+  right: 8.06%;
+  top: 7.69%;
+  bottom: 5.95%;
+  overflow: hidden;
+  background: #e9eee4;
+}
+
+.storybook-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.storybook-frame {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Subtle drifting ivory/blush petals inside the garden window */
+.storybook-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.storybook-petals i {
+  position: absolute;
+  top: -10%;
+  width: 9px;
+  height: 6px;
+  border-radius: 65% 35% 65% 35%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 252, 246, 0.92), rgba(244, 224, 220, 0.72));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalDrift 8.5s ease-in-out infinite;
+}
+
+.storybook-petals i:nth-child(1) { left: 16%; animation-delay: 0s; animation-duration: 9.2s; }
+.storybook-petals i:nth-child(2) { left: 42%; width: 7px; height: 5px; animation-delay: -2.4s; animation-duration: 10.4s; }
+.storybook-petals i:nth-child(3) { left: 68%; animation-delay: -4.8s; animation-duration: 8.6s; }
+.storybook-petals i:nth-child(4) { left: 82%; width: 6px; height: 4px; animation-delay: -6.1s; animation-duration: 11.2s; }
+.storybook-petals i:nth-child(5) { left: 28%; width: 8px; height: 5px; animation-delay: -3.5s; animation-duration: 9.8s; }
+
+@keyframes petalDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.78; }
+  50% { transform: translate3d(18px, 210px, 0) rotate(140deg); opacity: 0.65; }
+  88% { opacity: 0.55; }
+  100% { transform: translate3d(-12px, 430px, 0) rotate(280deg); opacity: 0; }
+}
+
+/* Soft diamond ring glint positioned right over the open ring box */
+.storybook-glint {
+  position: absolute;
+  left: 48.6%;
+  top: 56.8%;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 240, 200, 0.55) 32%, transparent 70%);
+  opacity: 0;
+  animation: ringGlintPulse 4.2s ease-in-out infinite;
+}
+
+.storybook-stage.is-paused .storybook-petals i,
+.storybook-stage.is-paused .storybook-glint {
+  animation-play-state: paused;
+}
+
+/* Inline minimal faceless wedding sticker (kept for backwards compatibility) */
 .couple-sticker {
   width: clamp(138px, 39vw, 158px);
   aspect-ratio: 220 / 260;
@@ -1969,6 +2105,8 @@ body.intro-locked .music-fab {
   .music-bars span,
   .scroll-rings__glint,
   .wax-seal__aura,
+  .storybook-petals i,
+  .storybook-glint,
   .couple-sticker *,
   .couple-sticker .cs-aman,
   .couple-sticker .cs-ayushi {

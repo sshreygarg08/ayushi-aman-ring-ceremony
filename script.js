@@ -634,28 +634,55 @@
   }
 
   /* ------------------------------------------------------------------
-     8. Inline Couple Sticker — Pause When Out of View & Respect Reduced Motion
+     8. Framed 2D Storybook Scene — Play on View, Respect Reduced Motion
      ------------------------------------------------------------------ */
-  function initCoupleSticker() {
-    const sticker = document.getElementById("coupleSticker");
-    if (!sticker) return;
+  function initStorybookScene() {
+    const stage = document.getElementById("storybookStage");
+    const video = document.getElementById("storybookVideo");
+    if (!stage) return;
 
     if (prefersReducedMotion) {
-      sticker.classList.add("is-paused");
+      stage.classList.add("is-paused");
+      if (video) {
+        video.pause();
+        video.removeAttribute("autoplay");
+      }
       return;
     }
 
-    if (!("IntersectionObserver" in window)) return;
+    if (!video) return;
+    video.muted = true;
+    video.playsInline = true;
+
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          // Poster fallback remains crisp if browser blocks playback
+        });
+      }
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      tryPlay();
+      return;
+    }
 
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          sticker.classList.toggle("is-paused", !entry.isIntersecting);
+          if (entry.isIntersecting) {
+            stage.classList.remove("is-paused");
+            tryPlay();
+          } else {
+            stage.classList.add("is-paused");
+            video.pause();
+          }
         });
       },
-      { threshold: 0.05, rootMargin: "80px 0px" }
+      { threshold: 0.12, rootMargin: "120px 0px" }
     );
-    obs.observe(sticker);
+    obs.observe(stage);
   }
 
   /* ------------------------------------------------------------------
@@ -1098,7 +1125,7 @@
      ------------------------------------------------------------------ */
   hydrateFromConfig();
   initReveals();
-  initCoupleSticker();
+  initStorybookScene();
   initLivingAtmosphere();
   updateScrollEffects();
   if (document.fonts && document.fonts.ready) {

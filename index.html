@@ -73,6 +73,7 @@
       <div class="orb orb-lilac"></div>
       <div class="orb orb-pistachio"></div>
       <div class="orb orb-champagne"></div>
+      <div class="ambient-emboss"></div>
       <div class="ambient-veil"></div>
       <div class="bokeh-field" id="bokehField">
         <span class="bokeh-dot b1"></span>
@@ -362,254 +363,64 @@
         </div>
       </section>
 
-      <!-- 2. INVITATION NOTE (breathes openly on canvas for rhythm & restraint) -->
+      <!-- 2. INVITATION NOTE (framed 2D storybook shadow-box + note copy) -->
       <section class="section section--note" id="note" aria-label="Invitation note">
         <div class="container container--narrow">
           <div class="note-block" data-reveal>
-            <div
-              class="couple-sticker"
-              id="coupleSticker"
+            <figure
+              class="storybook-stage"
+              id="storybookStage"
               data-reveal
-              role="img"
-              aria-label="Minimal faceless wedding illustration of Aman in charcoal and Ayushi in ivory-sage swaying softly with a flowing dupatta and subtle engagement ring sparkle"
+              aria-label="Illustrated ring ceremony scene of Ayushi and Aman under a sunlit rose-draped garden archway"
             >
-              <svg
-                class="couple-sticker__svg"
-                viewBox="0 0 220 260"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <!-- Refined charcoal tailoring for Aman -->
-                  <linearGradient id="stAmanSuit" x1="0.15" y1="0" x2="0.9" y2="1">
-                    <stop offset="0%" stop-color="#323936" />
-                    <stop offset="48%" stop-color="#212624" />
-                    <stop offset="100%" stop-color="#141816" />
-                  </linearGradient>
-                  <linearGradient id="stAmanSleeve" x1="0" y1="0" x2="1" y2="0.9">
-                    <stop offset="0%" stop-color="#373F3C" />
-                    <stop offset="100%" stop-color="#191E1C" />
-                  </linearGradient>
-
-                  <!-- Soft ivory-sage gown for Ayushi -->
-                  <linearGradient id="stGown" x1="0.2" y1="0" x2="0.82" y2="1">
-                    <stop offset="0%" stop-color="#F9FAF6" />
-                    <stop offset="34%" stop-color="#E7EFE3" />
-                    <stop offset="72%" stop-color="#D2DFCC" />
-                    <stop offset="100%" stop-color="#BAC9B2" />
-                  </linearGradient>
-                  <linearGradient id="stGownFold" x1="0" y1="0" x2="1" y2="0.15">
-                    <stop offset="0%" stop-color="#9EB196" stop-opacity="0.28" />
-                    <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.18" />
-                    <stop offset="72%" stop-color="#9EB196" stop-opacity="0.14" />
-                    <stop offset="100%" stop-color="#8FA488" stop-opacity="0.34" />
-                  </linearGradient>
-
-                  <!-- Sheer flowing sage dupatta ribbons -->
-                  <linearGradient id="stDupattaBack" x1="0" y1="0" x2="0.85" y2="1">
-                    <stop offset="0%" stop-color="#EDF2EA" stop-opacity="0.68" />
-                    <stop offset="60%" stop-color="#CAD8C3" stop-opacity="0.46" />
-                    <stop offset="100%" stop-color="#B6C7AD" stop-opacity="0.12" />
-                  </linearGradient>
-                  <linearGradient id="stDupattaFront" x1="0.1" y1="0" x2="0.85" y2="1">
-                    <stop offset="0%" stop-color="#F8FAF6" stop-opacity="0.76" />
-                    <stop offset="52%" stop-color="#D7E3D1" stop-opacity="0.52" />
-                    <stop offset="100%" stop-color="#BFCEB7" stop-opacity="0.16" />
-                  </linearGradient>
-
-                  <!-- Warm soft porcelain-champagne skin tones -->
-                  <linearGradient id="stSkin" x1="0.2" y1="0" x2="0.85" y2="1">
-                    <stop offset="0%" stop-color="#F1E2D5" />
-                    <stop offset="100%" stop-color="#E2CBB8" />
-                  </linearGradient>
-                  <linearGradient id="stSkinAman" x1="0.2" y1="0" x2="0.85" y2="1">
-                    <stop offset="0%" stop-color="#EAD6C5" />
-                    <stop offset="100%" stop-color="#D8BFAA" />
-                  </linearGradient>
-
-                  <!-- Ground shadow -->
-                  <radialGradient id="stShadow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#3B5242" stop-opacity="0.18" />
-                    <stop offset="60%" stop-color="#3B5242" stop-opacity="0.06" />
-                    <stop offset="100%" stop-color="#3B5242" stop-opacity="0" />
-                  </radialGradient>
-
-                  <!-- Delicate diamond sparkle glow -->
-                  <radialGradient id="stSparkleGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-                    <stop offset="36%" stop-color="#F3E5C8" stop-opacity="0.62" />
-                    <stop offset="100%" stop-color="#C9BCA6" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-
-                <!-- Soft grounded shadow beneath hem & shoes -->
-                <ellipse cx="114" cy="239" rx="70" ry="8" fill="url(#stShadow)" />
-
-                <!-- ============ AMAN (LEFT, TAILORED CHARCOAL BANDHGALA) ============ -->
-                <g class="cs-aman">
-                  <!-- Trousers & sleek shoes -->
-                  <path d="M68 160 L70.5 231 C70.5 234 73 235.5 77.5 235.5 C81 235.5 83.5 233.5 84 230.5 L87.5 180 L91.5 230.5 C92 233.5 94.5 235.5 98 235.5 C102 235.5 104 233.5 104 230.5 L103 160 Z" fill="#171B1A" />
-                  <path d="M67 232.5 C67.5 237 74.5 238.5 82.5 238.2 C85 238 85 235.5 82.2 233.6 C78.5 231.5 72.5 231 67 232.5 Z" fill="#101312" />
-                  <path d="M91.5 233 C92 237.5 99 238.8 106 238 C108.5 237.6 108 235.2 105.5 233.5 C101.8 231.5 95.8 231.5 91.5 233 Z" fill="#101312" />
-
-                  <!-- One continuous tailored bandhgala jacket + smooth sleeves -->
-                  <path
-                    d="M78 90 L94 90 C102 92 107.5 96 109.5 103 L113.5 141 C113.8 143.5 109.5 144.8 107 142.8 L104.5 123 L105.5 162 C95.5 166 75.5 166 66 162 L66.5 124 L65 159 C64.8 162 59.5 162.5 59 159 L58.5 124 C58.5 106 62 96 70 92.5 Z"
-                    fill="url(#stAmanSuit)"
-                  />
-                  <!-- Relaxed outer left hand -->
-                  <ellipse cx="62" cy="162.5" rx="4.2" ry="5.5" fill="url(#stSkinAman)" />
-                  <!-- Subtle sleeve fold highlight -->
-                  <path d="M66.8 108 C65.8 122 65.5 138 66 154" stroke="#3D4643" stroke-width="0.7" opacity="0.7" />
-                  <path d="M104 110 C104.8 120 106.5 132 107.5 140" stroke="#3D4643" stroke-width="0.7" opacity="0.7" />
-
-                  <!-- Mandarin collar -->
-                  <path d="M79 87.5 C83 86 89.5 86 93.5 87.5 L94.5 93 C89.5 95.2 83 95.2 78 93 Z" fill="#232927" stroke="#4A5450" stroke-width="0.65" />
-
-                  <!-- Front placket & refined silver shoulder beadwork -->
-                  <line x1="87" y1="95" x2="87" y2="155" stroke="#48524E" stroke-width="0.95" stroke-linecap="round" />
-                  <g fill="#DFE4E8" opacity="0.76">
-                    <circle cx="87" cy="100" r="0.9" />
-                    <circle cx="87" cy="106" r="0.85" />
-                    <circle cx="87" cy="112" r="0.8" />
-                    <circle cx="87" cy="118" r="0.75" />
-                    <circle cx="87" cy="124" r="0.7" />
-                    <!-- Left shoulder embroidery -->
-                    <circle cx="72" cy="95.5" r="0.95" /><circle cx="76" cy="94" r="0.8" /><circle cx="68.5" cy="99" r="0.8" />
-                    <circle cx="73" cy="100.5" r="0.72" /><circle cx="77" cy="99" r="0.65" /><circle cx="65.5" cy="103.5" r="0.72" />
-                    <circle cx="70" cy="104.5" r="0.65" />
-                    <!-- Right shoulder embroidery -->
-                    <circle cx="101" cy="95.5" r="0.95" /><circle cx="97" cy="94" r="0.8" /><circle cx="104.5" cy="99" r="0.8" />
-                    <circle cx="100" cy="100.5" r="0.72" /><circle cx="96" cy="99" r="0.65" /><circle cx="106.5" cy="103.5" r="0.72" />
-                    <circle cx="102" cy="104.5" r="0.65" />
-                  </g>
-
-                  <!-- Aman faceless head (balanced natural proportions) -->
-                  <g class="cs-aman-head">
-                    <rect x="81.5" y="79" width="10" height="11" rx="3.8" fill="url(#stSkinAman)" />
-                    <ellipse cx="74.5" cy="67" rx="2.1" ry="3.6" fill="#D9C2AC" />
-                    <!-- Natural face oval -->
-                    <path d="M75 63.5 C75 53 80 48.5 86.5 48.5 C93 48.5 98 53 98 63.5 C98 73.5 92.8 81 86.5 81 C80.2 81 75 73.5 75 63.5 Z" fill="url(#stSkinAman)" />
-                    <!-- Swept-up dark hair -->
-                    <path d="M74.2 63 C72.8 55 74.2 47.5 79.2 44.8 C83.8 42.3 91.5 42.2 95.8 45.2 C98.8 47.4 99.4 52.8 98.2 58.2 C96.4 52.8 92.2 50.2 86 50.4 C80.5 50.6 76.5 53.6 75.5 60 L74.8 65 Z" fill="#1C1F1E" />
-                    <!-- Neat beard & moustache contour -->
-                    <path d="M75.8 68.5 C76.4 76.5 81.2 81.4 86.7 81.4 C92.2 81.4 96.9 76.2 97.3 68.5 C95.6 72.8 92.6 76 86.7 76 C80.8 76 77.6 72.8 75.8 68.5 Z" fill="#202422" opacity="0.93" />
-                    <path d="M81.5 73 C84 71.1 89.2 71.1 91.7 73 C89.3 74.2 83.9 74.2 81.5 73 Z" fill="#202422" opacity="0.92" />
-                  </g>
-                </g>
-
-                <!-- ============ AYUSHI (RIGHT, IVORY-SAGE GOWN & FLOWING DUPATTA) ============ -->
-                <g class="cs-ayushi">
-                  <!-- Back flowing sheer dupatta drape -->
-                  <path
-                    class="cs-dupatta-back"
-                    d="M148 112 C164 128 179 166 188 214 C180 221 169 223 160 217 C155 178 150 144 142 117 Z"
-                    fill="url(#stDupattaBack)"
-                  />
-
-                  <!-- Flowing dark half-up hair behind shoulders -->
-                  <path
-                    class="cs-hair-back"
-                    d="M119 78 C116.5 96 117.5 113 122 123 C129 116 142 116 149 124 C155 112 155.5 92 150.5 77 Z"
-                    fill="#221F1F"
-                  />
-
-                  <!-- Outer right arm resting gracefully -->
-                  <path d="M149 112 C156 117 159.5 131 157 148 L153.5 162 C151 164 147.8 161.5 148.5 157.5 L150.5 140 C150.2 129 148 120 145 115 Z" fill="url(#stSkin)" />
-                  <ellipse cx="151.8" cy="161" rx="3.9" ry="4.6" fill="url(#stSkin)" />
-                  <path d="M148.8 153.5 Q152 155 155.2 153" stroke="#C9BCA6" stroke-width="1.25" stroke-linecap="round" />
-
-                  <!-- Inner left arm curving delicately to Aman's hand -->
-                  <path d="M123 111.5 C116.5 117 113.5 128 111.5 142 L117.5 143.5 C119.5 132 122 123 126 117 Z" fill="url(#stSkin)" />
-
-                  <!-- Floor-length ivory-sage gown -->
-                  <path
-                    d="M122.5 107.5 C126.5 104 144.5 104 148.5 108.5 C152 115.5 150 135 148 142 C161 171 171 203 175 232 C156 240 116 241 96 233 C101 203 110 171 122 142 C121 133 119 115 122.5 107.5 Z"
-                    fill="url(#stGown)"
-                  />
-                  <path
-                    d="M122.5 107.5 C126.5 104 144.5 104 148.5 108.5 C152 115.5 150 135 148 142 C161 171 171 203 175 232 C156 240 116 241 96 233 C101 203 110 171 122 142 C121 133 119 115 122.5 107.5 Z"
-                    fill="url(#stGownFold)"
-                  />
-                  <!-- Delicate embroidery & champagne zari lines -->
-                  <g fill="none" stroke-linecap="round" opacity="0.68">
-                    <path d="M123.5 141 C116 171 110 202 105.5 232" stroke="#FFFFFF" stroke-width="0.95" />
-                    <path d="M130.5 142 C126.5 173 123 205 121.5 236" stroke="#C9BCA6" stroke-width="0.85" />
-                    <path d="M138.5 142 C140 173 143 205 146 236" stroke="#FFFFFF" stroke-width="0.95" />
-                    <path d="M145.5 141 C154 171 161 202 165.5 232" stroke="#C9BCA6" stroke-width="0.85" />
-                    <path d="M98 232 Q117 238 135.5 237 Q155 236 173 231" stroke="#FFFFFF" stroke-width="1" opacity="0.72" />
-                    <path d="M122 141.5 Q135 144.8 148 141.5" stroke="#C9BCA6" stroke-width="1.2" opacity="0.8" />
-                  </g>
-                  <!-- Cold-shoulder sheer beaded sleeve wisps -->
-                  <path d="M122.5 109.5 Q116.5 114.5 116 123" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
-                  <path d="M149 110 Q155 115 155.5 123.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
-
-                  <!-- Delicate silver diamond statement necklace -->
-                  <path d="M127.5 107.2 Q135.5 115 143.5 107.2" stroke="#BFC6C9" stroke-width="1.15" fill="none" />
-                  <circle cx="135.5" cy="112.2" r="1.4" fill="#FFFFFF" stroke="#BFC6C9" stroke-width="0.55" />
-                  <circle cx="131.5" cy="110.6" r="0.88" fill="#FFFFFF" />
-                  <circle cx="139.5" cy="110.6" r="0.88" fill="#FFFFFF" />
-
-                  <!-- Front flowing sheer sage dupatta (primary airy fabric motion!) -->
-                  <path
-                    class="cs-dupatta-front"
-                    d="M148 110.5 C159 124 168 156 175 196 C177.5 210 182.5 220 190 227 C180.5 229.5 169.5 224.5 163 214 C156 184 151 150 145 118 Z"
-                    fill="url(#stDupattaFront)"
-                    stroke="#FFFFFF"
-                    stroke-opacity="0.6"
-                    stroke-width="0.8"
-                  />
-
-                  <!-- Ayushi faceless head (softer, fuller graceful oval + lush half-up hair) -->
-                  <g class="cs-ayushi-head">
-                    <rect x="131" y="95" width="9" height="12" rx="3.8" fill="url(#stSkin)" />
-                    <!-- Silver drop earrings -->
-                    <line x1="123.5" y1="84.5" x2="123.2" y2="89.5" stroke="#C9BCA6" stroke-width="0.75" />
-                    <circle cx="123.2" cy="90.6" r="1.4" fill="#FFFFFF" stroke="#BFC6C9" stroke-width="0.5" />
-                    <line x1="147.5" y1="84.5" x2="147.8" y2="89.5" stroke="#C9BCA6" stroke-width="0.75" />
-                    <circle cx="147.8" cy="90.6" r="1.4" fill="#FFFFFF" stroke="#BFC6C9" stroke-width="0.5" />
-                    <!-- Balanced soft oval head -->
-                    <path d="M124 77.5 C124 67.5 129.2 63.5 135.5 63.5 C141.8 63.5 147 67.5 147 77.5 C147 87.2 141.8 94.5 135.5 94.5 C129.2 94.5 124 87.2 124 77.5 Z" fill="url(#stSkin)" />
-                    <!-- Softer half-up wavy dark hair crown -->
-                    <path d="M120.5 84 C119 71 123 60.5 135.5 59.5 C148 58.5 152.2 70 150.5 84.5 L146.8 75 C144.2 68.8 140 66.5 135.5 66.5 C131 66.5 127 68.8 124.5 75 Z" fill="#211F1F" />
-                    <!-- Half-up puff crown -->
-                    <ellipse cx="135.5" cy="61" rx="7.2" ry="3.6" fill="#2B2727" />
-                    <!-- Face-framing curved hair strands -->
-                    <path d="M124 72 C121.8 81.5 122 90 124.2 98.5" stroke="#211F1F" stroke-width="2.4" stroke-linecap="round" />
-                    <path d="M147 72 C149.2 81.5 149 90 146.8 98.5" stroke="#211F1F" stroke-width="2.4" stroke-linecap="round" />
-                  </g>
-                </g>
-
-                <!-- ============ JOINED HANDS & ENGAGEMENT RING (CENTER) ============ -->
-                <g class="cs-hands">
-                  <ellipse cx="109" cy="143.5" rx="4.9" ry="4.1" fill="url(#stSkinAman)" />
-                  <ellipse cx="113.5" cy="144.5" rx="4.5" ry="3.8" fill="url(#stSkin)" />
-                  <!-- Minimal platinum + champagne engagement ring -->
-                  <circle cx="111.5" cy="143.6" r="2.7" fill="none" stroke="#FFFFFF" stroke-width="1.1" />
-                  <circle cx="111.5" cy="143.6" r="2.7" fill="none" stroke="#C9BCA6" stroke-width="0.45" />
-                  <path d="M111.5 139.8 L112.8 141.1 L111.5 142.4 L110.2 141.1 Z" fill="#FFFFFF" />
-
-                  <!-- Occasional subtle 4-point optical sparkle on the ring -->
-                  <g transform="translate(111.5, 141.1)">
-                    <g class="cs-ring-sparkle">
-                      <circle cx="0" cy="0" r="12" fill="url(#stSparkleGlow)" />
-                      <path d="M0 -9 L0.95 -1.3 L9 0 L0.95 1.3 L0 9 L-0.95 1.3 L-9 0 L-0.95 -1.3 Z" fill="#FFFFFF" />
-                      <circle cx="0" cy="0" r="1.45" fill="#FFF8E6" />
-                    </g>
-                  </g>
-                </g>
-
-                <!-- Two whisper-soft champagne/lilac light motes -->
-                <circle class="cs-mote cs-mote--1" cx="172" cy="134" r="1.9" fill="#C9BCA6" />
-                <circle class="cs-mote cs-mote--2" cx="62" cy="82" r="1.5" fill="#DCE0F0" />
-              </svg>
-            </div>
+              <div class="storybook-window">
+                <video
+                  id="storybookVideo"
+                  class="storybook-video"
+                  muted
+                  loop
+                  playsinline
+                  webkit-playsinline
+                  preload="metadata"
+                  poster="assets/botanical/storybook-poster.webp"
+                  width="512"
+                  height="672"
+                >
+                  <source src="assets/botanical/storybook-couple.webm" type="video/webm" />
+                  <source src="assets/botanical/storybook-couple.mp4" type="video/mp4" />
+                </video>
+                <div class="storybook-petals" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span class="storybook-glint" aria-hidden="true"></span>
+              </div>
+              <img
+                class="storybook-frame"
+                src="assets/botanical/gilded-frame.webp"
+                alt=""
+                aria-hidden="true"
+                width="720"
+                height="975"
+                decoding="async"
+              />
+            </figure>
             <p class="note-copy">
               With love and the blessings of our elders, we invite you to share in the joy as Ayushi and Aman exchange rings and begin a new chapter together. Your presence will make the evening truly complete.
             </p>
           </div>
         </div>
       </section>
+      <div class="botanical-divider" aria-hidden="true" data-reveal>
+        <img
+          src="assets/botanical/divider-vine.webp"
+          alt=""
+          width="1000"
+          height="159"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
 
       <!-- 3. FAMILIES -->
       <section class="section" id="families" aria-labelledby="familiesHeading">
@@ -689,6 +500,18 @@
         </div>
       </section>
 
+
+      <div class="botanical-divider" aria-hidden="true" data-reveal>
+        <img
+          src="assets/botanical/divider-vine.webp"
+          alt=""
+          width="1000"
+          height="159"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
       <!-- 5. THE DAY -->
       <section class="section" id="date" aria-labelledby="dateHeading">
         <div class="container container--narrow">
@@ -763,6 +586,18 @@
           </div>
         </div>
       </section>
+
+
+      <div class="botanical-divider" aria-hidden="true" data-reveal>
+        <img
+          src="assets/botanical/divider-vine.webp"
+          alt=""
+          width="1000"
+          height="159"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
 
       <!-- 6. VENUE -->
       <section class="section" id="venue" aria-labelledby="venueHeading">
