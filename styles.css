@@ -562,7 +562,7 @@ code {
 }
 
 /* ==========================================================================
-   0. Intro — Frosted-Vellum Envelope & Glowing Ring Wax Seal
+   0. Intro — Tactile Embossed Cotton Envelope & Living Wax Seal
    ========================================================================== */
 .intro-overlay {
   position: fixed;
@@ -579,54 +579,158 @@ code {
   transition: visibility 1200ms linear;
 }
 
-/* Translucent silk-vellum diagonal flaps */
-.env-flap {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-  transition:
-    transform 1050ms var(--ease-out-expo) 120ms,
-    opacity 900ms var(--ease-out-expo) 260ms;
-}
-
-.env-flap--left {
-  clip-path: polygon(0 0, 50% 50%, 0 100%);
-  background:
-    linear-gradient(125deg, rgba(252, 253, 250, 0.96) 0%, rgba(226, 234, 222, 0.94) 65%, rgba(214, 224, 210, 0.96) 100%);
-  box-shadow: inset -1px 0 0 rgba(201, 188, 166, 0.5);
-}
-
-.env-flap--right {
-  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
-  background:
-    linear-gradient(235deg, rgba(252, 253, 250, 0.96) 0%, rgba(224, 228, 244, 0.94) 65%, rgba(212, 218, 238, 0.96) 100%);
-  box-shadow: inset 1px 0 0 rgba(201, 188, 166, 0.5);
-}
-
-.env-flap--top {
-  clip-path: polygon(0 0, 100% 0, 50% 50%);
-  background:
-    linear-gradient(180deg, rgba(252, 253, 250, 0.99) 0%, rgba(242, 245, 238, 0.97) 72%, rgba(231, 235, 227, 0.98) 100%);
-  filter: drop-shadow(0 18px 32px rgba(20, 24, 22, 0.11));
-}
-
-/* Solid ivory-vellum base so zero Hero text bleeds through before opening */
+/* Opaque warm cotton stationery base so zero Hero text bleeds through */
 .intro-overlay::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, #fafbf7 0%, #f1f4ee 54%, #eef1ea 100%);
+    radial-gradient(ellipse 72% 62% at 22% 18%, rgba(214, 228, 208, 0.92), transparent 64%),
+    radial-gradient(ellipse 68% 60% at 82% 24%, rgba(218, 223, 246, 0.9), transparent 64%),
+    radial-gradient(ellipse 76% 58% at 50% 90%, rgba(238, 226, 206, 0.85), transparent 66%),
+    linear-gradient(180deg, #fafbf7 0%, #f1f3ec 54%, #ecefe7 100%);
   transition: opacity 900ms var(--ease-out-expo) 260ms;
+}
+
+/* Sculpted embossed-cotton envelope flaps with layered paper shadows */
+.env-flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 1;
+  transition:
+    transform 1050ms var(--ease-out-expo) 120ms,
+    opacity 900ms var(--ease-out-expo) 260ms;
+}
+
+.env-flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/botanical/embossed-floral.webp");
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+}
+
+@media (min-width: 720px) {
+  .env-flap::after {
+    background-size: 340px 340px;
+  }
+}
+
+.env-flap--left {
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  background:
+    linear-gradient(125deg, rgba(244, 248, 241, 0.86) 0%, rgba(216, 229, 211, 0.84) 60%, rgba(202, 216, 196, 0.88) 100%);
+  filter: drop-shadow(8px 0 22px rgba(42, 54, 44, 0.08));
+}
+
+.env-flap--right {
+  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+  background:
+    linear-gradient(235deg, rgba(247, 248, 253, 0.86) 0%, rgba(218, 223, 244, 0.84) 60%, rgba(204, 210, 236, 0.88) 100%);
+  filter: drop-shadow(-8px 0 22px rgba(46, 48, 72, 0.08));
+}
+
+.env-flap--bottom {
+  clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+  background:
+    linear-gradient(0deg, rgba(238, 236, 226, 0.86) 0%, rgba(248, 247, 240, 0.84) 65%, rgba(242, 240, 232, 0.8) 100%);
+  filter: drop-shadow(0 -12px 26px rgba(58, 50, 38, 0.09));
+}
+
+.env-flap--top {
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  background:
+    linear-gradient(180deg, rgba(253, 253, 249, 0.94) 0%, rgba(243, 245, 237, 0.9) 68%, rgba(229, 232, 222, 0.92) 100%);
+  filter: drop-shadow(0 18px 34px rgba(34, 40, 34, 0.14));
+}
+
+/* Living atmosphere layer floating across the envelope */
+.env-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 600ms ease;
+}
+
+.env-emboss-base {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/botanical/embossed-floral.webp");
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+}
+
+@media (min-width: 720px) {
+  .env-emboss-base {
+    background-size: 340px 340px;
+  }
+}
+
+.env-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 252, 242, 0.52) 48%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(229, 207, 166, 0.22) 54%,
+    transparent 64%
+  );
+  transform: translate3d(-45%, 0, 0);
+  animation: envSheenSweep 7.6s ease-in-out infinite;
+}
+
+@keyframes envSheenSweep {
+  0%, 28% { transform: translate3d(-55%, 0, 0); opacity: 0; }
+  45% { opacity: 1; }
+  72%, 100% { transform: translate3d(55%, 0, 0); opacity: 0; }
+}
+
+.env-motes i {
+  position: absolute;
+  bottom: -6%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 232, 0.96) 0%, rgba(224, 198, 150, 0.52) 55%, transparent 100%);
+  filter: blur(0.4px);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: envMoteFloat 9.5s ease-in-out infinite;
+}
+
+.env-motes i:nth-child(1) { left: 14%; width: 9px; height: 9px; animation-delay: 0s; animation-duration: 10.5s; }
+.env-motes i:nth-child(2) { left: 26%; width: 6px; height: 6px; animation-delay: -2.1s; animation-duration: 8.8s; }
+.env-motes i:nth-child(3) { left: 39%; width: 10px; height: 10px; animation-delay: -4.4s; animation-duration: 11.4s; }
+.env-motes i:nth-child(4) { left: 53%; width: 6px; height: 6px; animation-delay: -1.3s; animation-duration: 9.2s; }
+.env-motes i:nth-child(5) { left: 66%; width: 11px; height: 11px; animation-delay: -6.2s; animation-duration: 12.1s; }
+.env-motes i:nth-child(6) { left: 77%; width: 7px; height: 7px; animation-delay: -3.5s; animation-duration: 9.6s; }
+.env-motes i:nth-child(7) { left: 88%; width: 9px; height: 9px; animation-delay: -5.2s; animation-duration: 10.8s; }
+.env-motes i:nth-child(8) { left: 8%; width: 8px; height: 8px; animation-delay: -7.1s; animation-duration: 11.8s; }
+
+@keyframes envMoteFloat {
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  18% { opacity: 0.85; }
+  55% { transform: translate3d(18px, -48vh, 0) scale(1.1); opacity: 0.68; }
+  100% { transform: translate3d(-14px, -108vh, 0) scale(0.8); opacity: 0; }
 }
 
 .env-seam {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
   transition: opacity 550ms ease;
 }
 
@@ -636,14 +740,24 @@ code {
   display: block;
 }
 
+/* Fine engraved double-hairline stationery border around viewport */
+.env-border-frame {
+  position: absolute;
+  inset: clamp(12px, 2.5vw, 24px);
+  border: 1px solid rgba(196, 169, 120, 0.36);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.25), inset 0 0 0 6px rgba(196, 169, 120, 0.2);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
 .seal-flash {
   position: absolute;
   width: 280px;
   height: 280px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 3;
-  background: radial-gradient(circle, rgba(255, 250, 235, 0.95) 0%, rgba(229, 207, 166, 0.5) 42%, transparent 72%);
+  z-index: 4;
+  background: radial-gradient(circle, rgba(255, 250, 235, 0.95) 0%, rgba(229, 207, 166, 0.52) 42%, transparent 72%);
   opacity: 0;
   transform: scale(0.4);
   transition: transform 620ms var(--ease-out-expo), opacity 620ms var(--ease-out-expo);
@@ -655,7 +769,8 @@ code {
 }
 
 .intro-overlay.is-dismissed::before,
-.intro-overlay.is-dismissed .env-seam {
+.intro-overlay.is-dismissed .env-seam,
+.intro-overlay.is-dismissed .env-atmosphere {
   opacity: 0;
 }
 
@@ -666,6 +781,11 @@ code {
 
 .intro-overlay.is-dismissed .env-flap--right {
   transform: translate3d(102%, 0, 0);
+  opacity: 0.2;
+}
+
+.intro-overlay.is-dismissed .env-flap--bottom {
+  transform: translate3d(0, 102%, 0);
   opacity: 0.2;
 }
 
@@ -681,18 +801,67 @@ code {
 
 .intro-content {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transform: translate3d(0, -34px, 0);
+  transform: translate3d(0, 0, 0);
   transition: transform 680ms var(--ease-out-expo), opacity 420ms ease;
 }
 
 .intro-overlay.is-dismissed .intro-content {
   opacity: 0;
-  transform: translate3d(0, -46px, 0) scale(1.06);
+  transform: translate3d(0, -18px, 0) scale(1.06);
+}
+
+.env-crest {
+  width: min(76vw, 310px);
+  margin: 0 auto 14px;
+  opacity: 0;
+  animation: fadeInSoft 900ms var(--ease-out-expo) 120ms forwards;
+}
+
+.env-crest img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(42, 52, 42, 0.08));
+}
+
+.env-crest--bottom {
+  margin: 18px auto 0;
+  transform: scaleY(-1);
+  opacity: 0;
+  animation: fadeInSoftFlip 900ms var(--ease-out-expo) 1420ms forwards;
+}
+
+@keyframes fadeInSoftFlip {
+  from { opacity: 0; transform: scaleY(-1) translate3d(0, 10px, 0); }
+  to { opacity: 0.88; transform: scaleY(-1) translate3d(0, 0, 0); }
+}
+
+.intro-sub {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #3a463f;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.78);
+  opacity: 0;
+  animation: fadeInSoft 800ms var(--ease-out-expo) 1240ms forwards;
+}
+
+.intro-date-whisper {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  letter-spacing: 0.06em;
+  color: #2f3833;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.78);
+  opacity: 0;
+  animation: fadeInSoft 700ms var(--ease-out-expo) 1360ms forwards;
 }
 
 /* Sculpted embossed champagne wax seal button */
@@ -700,8 +869,8 @@ code {
   position: relative;
   margin-top: 20px;
   padding: 0;
-  width: 112px;
-  height: 112px;
+  width: 118px;
+  height: 118px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -714,44 +883,69 @@ code {
 }
 
 .wax-seal:hover {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .wax-seal:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 .wax-seal__aura {
   position: absolute;
-  inset: -20px;
+  inset: -24px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(235, 211, 164, 0.58) 0%, rgba(220, 224, 240, 0.22) 48%, transparent 72%);
-  animation: sealAuraPulse 3.4s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(235, 208, 152, 0.72) 0%, rgba(218, 224, 244, 0.28) 46%, transparent 72%);
+  animation: sealAuraPulse 3.2s ease-in-out infinite;
   pointer-events: none;
 }
 
+.wax-seal__ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(204, 173, 118, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  animation: sealRipple 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.wax-seal__ripple--delay {
+  animation-delay: -1.6s;
+}
+
+@keyframes sealRipple {
+  0% { transform: scale(0.94); opacity: 0.72; }
+  100% { transform: scale(1.58); opacity: 0; }
+}
+
 @keyframes sealAuraPulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.65; }
-  50% { transform: scale(1.14); opacity: 1; }
+  0%, 100% { transform: scale(0.9); opacity: 0.62; }
+  50% { transform: scale(1.16); opacity: 1; }
 }
 
 .wax-seal__disc {
   position: relative;
   display: block;
-  width: 112px;
-  height: 112px;
-  filter: drop-shadow(0 14px 24px rgba(102, 78, 42, 0.3)) drop-shadow(0 2px 6px rgba(20, 24, 22, 0.14));
+  width: 118px;
+  height: 118px;
+  filter: drop-shadow(0 16px 28px rgba(102, 78, 42, 0.34)) drop-shadow(0 3px 8px rgba(20, 24, 22, 0.16));
 }
 
 .intro-tap-cue {
   margin: 22px 0 0;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #3b4640;
+  color: #2c3630;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.78);
   opacity: 0;
-  animation: fadeInSoft 700ms var(--ease-out-expo) 1280ms forwards;
+  animation: fadeInSoft 700ms var(--ease-out-expo) 1280ms forwards, tapCueBreath 2.6s ease-in-out 2000ms infinite;
+}
+
+@keyframes tapCueBreath {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 0.48; }
 }
 
 /* AA Monogram SVG */
@@ -2099,6 +2293,9 @@ body.intro-locked .music-fab {
   .music-bars span,
   .scroll-rings__glint,
   .wax-seal__aura,
+  .wax-seal__ripple,
+  .env-sheen,
+  .env-motes i,
   .storybook-petals i,
   .storybook-glint,
   .couple-sticker *,
