@@ -64,7 +64,7 @@ window.INVITE_CONFIG = {
   music: {
     enabled: true,
     src: "assets/music/music.mp3",
-    title: "Soft Instrumental Piano",
+    title: "Tenu Leke — Engagement Song",
     // Subtle credit shown only as accessible title/aria tooltip if desired
     attribution: "",
     defaultVolume: 0.42,
