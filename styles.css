@@ -1376,30 +1376,34 @@ body.intro-locked .music-fab {
   filter: drop-shadow(0 6px 14px rgba(20, 24, 22, 0.08));
 }
 
-/* Shadow-box 2D storybook couple frame (frame sits IN FRONT of video!) */
+/* Animated watercolor proposal illustration (uses its own painted gold arch frame) */
 .storybook-stage {
   position: relative;
-  width: min(86vw, 336px);
-  aspect-ratio: 720 / 975;
-  margin: 0 auto 22px;
-  filter: drop-shadow(0 24px 44px rgba(20, 24, 22, 0.22));
+  width: min(82vw, 312px);
+  aspect-ratio: 448 / 800;
+  margin: 0 auto 24px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 188, 166, 0.55);
+  box-shadow:
+    0 24px 52px -18px rgba(20, 24, 22, 0.24),
+    0 6px 18px -6px rgba(20, 24, 22, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.52);
+  background: #f5f3ec;
 }
 
 @media (min-width: 720px) {
   .storybook-stage {
-    width: 384px;
+    width: 344px;
     margin-bottom: 28px;
   }
 }
 
 .storybook-window {
   position: absolute;
-  left: 13.47%;
-  right: 8.06%;
-  top: 7.69%;
-  bottom: 5.95%;
+  inset: 0;
   overflow: hidden;
-  background: #e9eee4;
+  background: #f5f3ec;
 }
 
 .storybook-video {
@@ -1408,16 +1412,6 @@ body.intro-locked .music-fab {
   height: 100%;
   object-fit: cover;
   object-position: center;
-}
-
-.storybook-frame {
-  position: relative;
-  z-index: 3;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  user-select: none;
 }
 
 /* Subtle drifting ivory/blush petals inside the garden window */
@@ -1450,16 +1444,16 @@ body.intro-locked .music-fab {
 @keyframes petalDrift {
   0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
   14% { opacity: 0.78; }
-  50% { transform: translate3d(18px, 210px, 0) rotate(140deg); opacity: 0.65; }
+  50% { transform: translate3d(18px, 300px, 0) rotate(140deg); opacity: 0.65; }
   88% { opacity: 0.55; }
-  100% { transform: translate3d(-12px, 430px, 0) rotate(280deg); opacity: 0; }
+  100% { transform: translate3d(-12px, 620px, 0) rotate(280deg); opacity: 0; }
 }
 
 /* Soft diamond ring glint positioned right over the open ring box */
 .storybook-glint {
   position: absolute;
-  left: 48.6%;
-  top: 56.8%;
+  left: 51.2%;
+  top: 51.5%;
   z-index: 2;
   width: 24px;
   height: 24px;
