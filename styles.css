@@ -1495,48 +1495,45 @@ body.intro-locked .music-fab {
   color: var(--ink-muted);
 }
 
-/* Scroll cue */
+/* Inviting frosted-glass scroll cue pill */
 .scroll-cue {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  color: var(--ink-subtle);
-  transition: color 240ms ease;
+  padding: 10px 18px 10px 20px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  min-height: 40px;
+  transition: transform 260ms var(--ease-out-expo), color 240ms ease, box-shadow 260ms ease;
+  animation: scrollCueFloat 2.8s ease-in-out infinite;
 }
 
 .scroll-cue:hover {
-  color: var(--ink);
+  transform: translate3d(0, 2px, 0);
+  color: var(--sage-deep);
 }
 
 .scroll-cue__label {
   font-size: 10.5px;
-  letter-spacing: 0.22em;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.scroll-cue__line {
-  position: relative;
-  width: 1px;
-  height: 36px;
-  overflow: hidden;
-  background: rgba(59, 82, 66, 0.18);
+.scroll-cue__chevron {
+  display: block;
+  color: var(--sage-deep);
+  animation: chevronBounce 1.9s var(--ease-out-expo) infinite;
 }
 
-.scroll-cue__line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--sage-deep);
-  transform: translate3d(0, -100%, 0);
-  animation: scrollCuePulse 2.4s var(--ease-out-expo) infinite;
+@keyframes scrollCueFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 5px, 0); }
 }
 
-@keyframes scrollCuePulse {
-  0% { transform: translate3d(0, -100%, 0); }
-  55% { transform: translate3d(0, 0%, 0); }
-  100% { transform: translate3d(0, 100%, 0); }
+@keyframes chevronBounce {
+  0%, 100% { transform: translate3d(0, -1px, 0); opacity: 0.72; }
+  50% { transform: translate3d(0, 3px, 0); opacity: 1; }
 }
 
 /* ==========================================================================
@@ -2289,6 +2286,8 @@ body.intro-locked .music-fab {
   .monogram--hero,
   .rings-mini,
   .countdown__val.cd-tick,
+  .scroll-cue,
+  .scroll-cue__chevron,
   .scroll-cue__line::after,
   .music-bars span,
   .scroll-rings__glint,

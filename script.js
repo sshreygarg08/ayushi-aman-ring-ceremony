@@ -219,18 +219,109 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Intro Overlay Gate
+     3. Intro Overlay Gate (Tap immediately OR auto-open in 3.8s + gentle auto-scroll)
      ------------------------------------------------------------------ */
   const introOverlay = document.getElementById("introOverlay");
-  const openInviteBtn = document.getElementById("openInviteBtn");
+  const AUTO_OPEN_DELAY_MS = 3800;
+  const AUTO_SCROLL_DELAY_MS = 2800;
+  const AUTO_SCROLL_SPEED_PX = 42; // gentle, relaxed reading pace (px/sec)
 
-  function openInvitation() {
+  let autoOpenTimer = null;
+  let autoScrollDelayTimer = null;
+  let autoScrollRaf = null;
+  let autoScrollActive = false;
+  let autoScrollCancelled = false;
+
+  function stopAutoScroll() {
+    autoScrollCancelled = true;
+    autoScrollActive = false;
+    if (autoScrollDelayTimer) {
+      window.clearTimeout(autoScrollDelayTimer);
+      autoScrollDelayTimer = null;
+    }
+    if (autoScrollRaf) {
+      window.cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = null;
+    }
+  }
+
+  function startAutoScroll() {
+    if (prefersReducedMotion || autoScrollCancelled || autoScrollActive) return;
+    autoScrollActive = true;
+    let lastTs = performance.now();
+
+    function step(ts) {
+      if (!autoScrollActive || autoScrollCancelled) return;
+      const dt = Math.min(0.064, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      if (window.scrollY >= maxScroll - 2) {
+        stopAutoScroll();
+        return;
+      }
+      window.scrollBy({ top: AUTO_SCROLL_SPEED_PX * dt, behavior: "instant" });
+      autoScrollRaf = window.requestAnimationFrame(step);
+    }
+
+    autoScrollRaf = window.requestAnimationFrame(step);
+  }
+
+  // Cancel auto-scroll the very instant the user interacts so it never fights them
+  const cancelAutoEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
+  cancelAutoEvents.forEach((evtName) => {
+    window.addEventListener(
+      evtName,
+      (ev) => {
+        if (evtName === "keydown") {
+          const keys = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"];
+          if (!keys.includes(ev.key)) return;
+        }
+        // Only cancel after intro has opened so tapping the intro itself still starts the tour
+        if (!document.body.classList.contains("intro-locked")) {
+          stopAutoScroll();
+        }
+      },
+      { passive: true }
+    );
+  });
+
+  // Fallback: if envelope auto-opened without a gesture, gently unlock music on first tap inside page
+  function bindDeferredMusicUnlock() {
+    const unlock = (ev) => {
+      if (ev.target && ev.target.closest && ev.target.closest("#musicToggle")) return;
+      document.removeEventListener("pointerdown", unlock, true);
+      if (musicAvailable && !prefersReducedMotion && audio && audio.paused) {
+        const prevChoice = (() => {
+          try {
+            return sessionStorage.getItem(SESSION_MUSIC_KEY);
+          } catch (_) {
+            return null;
+          }
+        })();
+        if (prevChoice !== "0") {
+          tryPlayMusic();
+        }
+      }
+    };
+    document.addEventListener("pointerdown", unlock, true);
+  }
+
+  function openInvitation(options) {
+    const isAuto = Boolean(options && options.auto);
+    if (autoOpenTimer) {
+      window.clearTimeout(autoOpenTimer);
+      autoOpenTimer = null;
+    }
     if (!introOverlay || introOverlay.classList.contains("is-dismissed")) return;
     introOverlay.classList.add("is-dismissed");
     introOverlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("intro-locked");
 
-    // Start music only on explicit user gesture, and never auto-start under reduced motion
+    // Start music only on explicit user gesture; if auto-opened, unlock smoothly on first tap
     const prevChoice = (() => {
       try {
         return sessionStorage.getItem(SESSION_MUSIC_KEY);
@@ -240,7 +331,11 @@
     })();
 
     if (musicAvailable && !prefersReducedMotion && prevChoice !== "0") {
-      tryPlayMusic();
+      if (!isAuto) {
+        tryPlayMusic();
+      } else {
+        bindDeferredMusicUnlock();
+      }
     }
 
     // Trigger choreographed hero reveal gently after overlay starts lifting
@@ -253,22 +348,32 @@
       moveNavIndicator(document.querySelector(".nav-link.is-active"));
     }, 160);
 
+    // Begin gentle auto-scroll tour after giving guest a calm moment on the Hero card
+    if (!prefersReducedMotion && !autoScrollCancelled) {
+      autoScrollDelayTimer = window.setTimeout(startAutoScroll, AUTO_SCROLL_DELAY_MS);
+    }
+
     // Move keyboard focus safely to main content
     const main = document.getElementById("home");
-    if (main) {
+    if (main && !isAuto) {
       main.setAttribute("tabindex", "-1");
       main.focus({ preventScroll: true });
     }
   }
 
   if (introOverlay) {
-    introOverlay.addEventListener("click", openInvitation);
+    introOverlay.addEventListener("click", () => openInvitation({ auto: false }));
     introOverlay.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openInvitation();
+        openInvitation({ auto: false });
       }
     });
+
+    // Auto-open gracefully after 3.8s even if the guest doesn't tap
+    autoOpenTimer = window.setTimeout(() => {
+      openInvitation({ auto: true });
+    }, AUTO_OPEN_DELAY_MS);
   }
 
   /* ------------------------------------------------------------------
