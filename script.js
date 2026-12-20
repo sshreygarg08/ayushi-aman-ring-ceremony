@@ -155,14 +155,17 @@
 
   function ensureAudioSrc() {
     if (!audio || !musicAvailable || musicLoaded) return;
+    audio.preload = "auto";
     audio.src = cfg.music.src;
     audio.volume = typeof cfg.music.defaultVolume === "number" ? cfg.music.defaultVolume : 0.42;
+    audio.load();
     musicLoaded = true;
 
     audio.addEventListener("error", () => {
       musicAvailable = false;
-      setMusicUI(false);
+      setMusicUI(false, false);
       if (musicToggle) {
+        musicToggle.classList.remove("is-waiting");
         musicToggle.classList.add("is-unavailable");
         musicToggle.title = "Add assets/music/music.mp3 to enable background music";
         musicToggle.setAttribute(
@@ -179,12 +182,13 @@
   function setMusicUI(playing, persistUserChoice = false) {
     if (!musicToggle) return;
     musicToggle.classList.toggle("is-playing", playing);
+    musicToggle.classList.toggle("is-waiting", !playing && !userPausedMusic && musicAvailable);
     musicToggle.setAttribute("aria-pressed", String(playing));
     musicToggle.setAttribute(
       "aria-label",
       playing ? "Pause background music" : "Play background music"
     );
-    musicToggle.title = playing ? "Pause music" : "Play music";
+    musicToggle.title = playing ? "Pause music" : "Tap to play music";
     if (persistUserChoice) {
       try {
         sessionStorage.setItem(SESSION_MUSIC_KEY, playing ? "1" : "0");
@@ -298,11 +302,11 @@
     );
   });
 
-  // Keep trying to start music on the very first interaction if browser blocked autoplay
+  // Keep trying to start music on the very first trusted gesture (click/touchend for iOS Safari)
   function bindDeferredMusicUnlock() {
     if (deferredUnlockBound) return;
     deferredUnlockBound = true;
-    const events = ["pointerdown", "touchstart", "click", "keydown"];
+    const events = ["click", "touchend", "pointerdown", "keydown"];
     const cleanup = () => {
       deferredUnlockBound = false;
       events.forEach((evt) => document.removeEventListener(evt, unlock, true));
@@ -324,8 +328,9 @@
     events.forEach((evt) => document.addEventListener(evt, unlock, true));
   }
 
-  // Try starting music immediately on load; if blocked by browser, unlock on first gesture
+  // Preload immediately and try starting music on load; if blocked by browser, unlock on first gesture
   if (musicAvailable && !userPausedMusic) {
+    ensureAudioSrc();
     tryPlayMusic(false).then((started) => {
       if (!started) bindDeferredMusicUnlock();
     });

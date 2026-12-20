@@ -1240,6 +1240,22 @@ body.intro-locked .music-fab {
   opacity: 0.62;
 }
 
+/* Soft golden pulsing ring when browser autoplay waits for first tap */
+.music-fab.is-waiting::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(204, 173, 118, 0.72);
+  pointer-events: none;
+  animation: musicWaitPulse 2s ease-out infinite;
+}
+
+@keyframes musicWaitPulse {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
 /* ==========================================================================
    Buttons (min 48px thumb-friendly target)
    ========================================================================== */
