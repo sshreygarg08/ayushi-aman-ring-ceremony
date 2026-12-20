@@ -232,14 +232,12 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Intro Overlay Gate (Tap immediately OR auto-open in 3.8s + gentle auto-scroll)
+     3. Intro Overlay Gate (Wait for tap so music plays reliably + gentle auto-scroll)
      ------------------------------------------------------------------ */
   const introOverlay = document.getElementById("introOverlay");
-  const AUTO_OPEN_DELAY_MS = 3800;
   const AUTO_SCROLL_DELAY_MS = 2800;
   const AUTO_SCROLL_SPEED_PX = 42; // gentle, relaxed reading pace (px/sec)
 
-  let autoOpenTimer = null;
   let autoScrollDelayTimer = null;
   let autoScrollRaf = null;
   let autoScrollActive = false;
@@ -336,20 +334,15 @@
     });
   }
 
-  function openInvitation(options) {
-    const isAuto = Boolean(options && options.auto);
-    if (autoOpenTimer) {
-      window.clearTimeout(autoOpenTimer);
-      autoOpenTimer = null;
-    }
+  function openInvitation() {
     if (!introOverlay || introOverlay.classList.contains("is-dismissed")) return;
     introOverlay.classList.add("is-dismissed");
     introOverlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("intro-locked");
 
-    // Always try to keep music playing on open until the guest explicitly pauses it
+    // Start music directly inside the user tap gesture (100% reliable on iOS/Android/WhatsApp!)
     if (musicAvailable && !userPausedMusic && audio && audio.paused) {
-      tryPlayMusic(false).then((started) => {
+      tryPlayMusic(true).then((started) => {
         if (!started) bindDeferredMusicUnlock();
       });
     }
@@ -371,25 +364,20 @@
 
     // Move keyboard focus safely to main content
     const main = document.getElementById("home");
-    if (main && !isAuto) {
+    if (main) {
       main.setAttribute("tabindex", "-1");
       main.focus({ preventScroll: true });
     }
   }
 
   if (introOverlay) {
-    introOverlay.addEventListener("click", () => openInvitation({ auto: false }));
+    introOverlay.addEventListener("click", openInvitation);
     introOverlay.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openInvitation({ auto: false });
+        openInvitation();
       }
     });
-
-    // Auto-open gracefully after 3.8s even if the guest doesn't tap
-    autoOpenTimer = window.setTimeout(() => {
-      openInvitation({ auto: true });
-    }, AUTO_OPEN_DELAY_MS);
   }
 
   /* ------------------------------------------------------------------

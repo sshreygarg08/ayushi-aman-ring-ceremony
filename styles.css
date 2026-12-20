@@ -877,13 +877,19 @@ code {
   cursor: pointer;
   display: grid;
   place-items: center;
+  overflow: visible;
   transition: transform 320ms var(--ease-out-expo);
   opacity: 0;
-  animation: fadeInSoft 780ms var(--ease-out-expo) 900ms forwards;
+  animation: fadeInSoft 780ms var(--ease-out-expo) 900ms forwards, sealFloat 2.8s ease-in-out 1680ms infinite;
+}
+
+@keyframes sealFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -4px, 0) scale(1.045); }
 }
 
 .wax-seal:hover {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 .wax-seal:active {
@@ -929,6 +935,85 @@ code {
   width: 118px;
   height: 118px;
   filter: drop-shadow(0 16px 28px rgba(102, 78, 42, 0.34)) drop-shadow(0 3px 8px rgba(20, 24, 22, 0.16));
+}
+
+.intro-tap-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 22px 0 0;
+  padding: 12px 24px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(186, 152, 96, 0.58);
+  background: linear-gradient(145deg, rgba(255, 252, 245, 0.94) 0%, rgba(242, 234, 218, 0.88) 100%);
+  color: #2b342f;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px -10px rgba(108, 84, 46, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  transition: transform 240ms var(--ease-out-expo), box-shadow 240ms ease;
+  animation: fadeInSoft 700ms var(--ease-out-expo) 1280ms forwards, ctaPulseGlow 2.4s ease-in-out 2000ms infinite;
+}
+
+.intro-tap-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.72) 50%, transparent 72%);
+  transform: translate3d(-130%, 0, 0);
+  animation: ctaShimmer 3.2s ease-in-out 2200ms infinite;
+  pointer-events: none;
+}
+
+.intro-tap-pill:hover {
+  transform: scale(1.04);
+}
+
+.intro-tap-pill:active {
+  transform: scale(0.96);
+}
+
+.intro-tap-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b89152;
+  box-shadow: 0 0 0 0 rgba(184, 145, 82, 0.65);
+  animation: dotPing 1.9s ease-out infinite;
+}
+
+@keyframes ctaPulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 10px 26px -10px rgba(108, 84, 46, 0.34),
+      0 0 0 0 rgba(204, 173, 118, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  50% {
+    box-shadow:
+      0 14px 30px -8px rgba(108, 84, 46, 0.44),
+      0 0 0 8px rgba(204, 173, 118, 0),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+}
+
+@keyframes ctaShimmer {
+  0%, 38% { transform: translate3d(-130%, 0, 0); }
+  75%, 100% { transform: translate3d(130%, 0, 0); }
+}
+
+@keyframes dotPing {
+  0% { box-shadow: 0 0 0 0 rgba(184, 145, 82, 0.68); }
+  75%, 100% { box-shadow: 0 0 0 7px rgba(184, 145, 82, 0); }
 }
 
 .intro-tap-cue {
@@ -2309,6 +2394,9 @@ body.intro-locked .music-fab {
   .scroll-rings__glint,
   .wax-seal__aura,
   .wax-seal__ripple,
+  .intro-tap-pill,
+  .intro-tap-pill::after,
+  .intro-tap-pill__dot,
   .env-sheen,
   .env-motes i,
   .storybook-petals i,
