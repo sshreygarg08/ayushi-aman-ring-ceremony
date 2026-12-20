@@ -173,7 +173,10 @@
     });
   }
 
-  function setMusicUI(playing) {
+  let userPausedMusic = false;
+  let deferredUnlockBound = false;
+
+  function setMusicUI(playing, persistUserChoice = false) {
     if (!musicToggle) return;
     musicToggle.classList.toggle("is-playing", playing);
     musicToggle.setAttribute("aria-pressed", String(playing));
@@ -181,37 +184,43 @@
       "aria-label",
       playing ? "Pause background music" : "Play background music"
     );
-    musicToggle.title = playing ? "Pause music" : "Play soft instrumental music";
-    try {
-      sessionStorage.setItem(SESSION_MUSIC_KEY, playing ? "1" : "0");
-    } catch (_) {
-      // ignore storage errors in private mode
+    musicToggle.title = playing ? "Pause music" : "Play music";
+    if (persistUserChoice) {
+      try {
+        sessionStorage.setItem(SESSION_MUSIC_KEY, playing ? "1" : "0");
+      } catch (_) {
+        // ignore storage errors in private mode
+      }
     }
   }
 
-  async function tryPlayMusic() {
+  async function tryPlayMusic(fromUser = false) {
     if (!musicAvailable || !audio) return false;
+    if (userPausedMusic && !fromUser) return false;
     ensureAudioSrc();
     try {
       await audio.play();
-      setMusicUI(true);
+      userPausedMusic = false;
+      setMusicUI(true, true);
       return true;
     } catch (_) {
-      setMusicUI(false);
+      // Do NOT record a user-pause when browser autoplay policy blocks playback
+      setMusicUI(false, false);
       return false;
     }
   }
 
   function pauseMusic() {
     if (!audio) return;
+    userPausedMusic = true;
     audio.pause();
-    setMusicUI(false);
+    setMusicUI(false, true);
   }
 
   if (musicToggle) {
     musicToggle.addEventListener("click", () => {
       if (!audio || audio.paused) {
-        tryPlayMusic();
+        tryPlayMusic(true);
       } else {
         pauseMusic();
       }
@@ -289,25 +298,37 @@
     );
   });
 
-  // Fallback: if envelope auto-opened without a gesture, gently unlock music on first tap inside page
+  // Keep trying to start music on the very first interaction if browser blocked autoplay
   function bindDeferredMusicUnlock() {
+    if (deferredUnlockBound) return;
+    deferredUnlockBound = true;
+    const events = ["pointerdown", "touchstart", "click", "keydown"];
+    const cleanup = () => {
+      deferredUnlockBound = false;
+      events.forEach((evt) => document.removeEventListener(evt, unlock, true));
+    };
     const unlock = (ev) => {
       if (ev.target && ev.target.closest && ev.target.closest("#musicToggle")) return;
-      document.removeEventListener("pointerdown", unlock, true);
-      if (musicAvailable && !prefersReducedMotion && audio && audio.paused) {
-        const prevChoice = (() => {
-          try {
-            return sessionStorage.getItem(SESSION_MUSIC_KEY);
-          } catch (_) {
-            return null;
-          }
-        })();
-        if (prevChoice !== "0") {
-          tryPlayMusic();
-        }
+      if (userPausedMusic || !musicAvailable || !audio) {
+        cleanup();
+        return;
       }
+      if (!audio.paused) {
+        cleanup();
+        return;
+      }
+      tryPlayMusic(false).then((started) => {
+        if (started) cleanup();
+      });
     };
-    document.addEventListener("pointerdown", unlock, true);
+    events.forEach((evt) => document.addEventListener(evt, unlock, true));
+  }
+
+  // Try starting music immediately on load; if blocked by browser, unlock on first gesture
+  if (musicAvailable && !userPausedMusic) {
+    tryPlayMusic(false).then((started) => {
+      if (!started) bindDeferredMusicUnlock();
+    });
   }
 
   function openInvitation(options) {
@@ -321,21 +342,11 @@
     introOverlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("intro-locked");
 
-    // Start music only on explicit user gesture; if auto-opened, unlock smoothly on first tap
-    const prevChoice = (() => {
-      try {
-        return sessionStorage.getItem(SESSION_MUSIC_KEY);
-      } catch (_) {
-        return null;
-      }
-    })();
-
-    if (musicAvailable && !prefersReducedMotion && prevChoice !== "0") {
-      if (!isAuto) {
-        tryPlayMusic();
-      } else {
-        bindDeferredMusicUnlock();
-      }
+    // Always try to keep music playing on open until the guest explicitly pauses it
+    if (musicAvailable && !userPausedMusic && audio && audio.paused) {
+      tryPlayMusic(false).then((started) => {
+        if (!started) bindDeferredMusicUnlock();
+      });
     }
 
     // Trigger choreographed hero reveal gently after overlay starts lifting
