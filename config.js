@@ -33,7 +33,7 @@ window.INVITE_CONFIG = {
     name: "Golden Star, Japanese Park",
     // Cross-referenced from venue directories for Golden Star Banquets, Rohini.
     // VERIFY against your exact Google Maps pin before sharing:
-    address: "Rohini Depot-II, Sector 12, Rohini, New Delhi, Delhi 110085",
+    address: "Saffron Hall · Rohini Depot-II, Sector 12, Rohini, New Delhi, Delhi 110085",
     // Exact Google Maps short link provided by the host (used for "Get directions")
     directionsUrl: "https://maps.app.goo.gl/ZnN8dDv5oktCWCw46",
     // Map embed URL — replace with your exact Google Maps "Share -> Embed a map" iframe src
