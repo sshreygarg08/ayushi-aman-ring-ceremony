@@ -2497,14 +2497,15 @@ body.intro-locked .music-fab {
     min-height: 38px;
   }
 
+  /* Keep Ayushi / & / Aman stacked inside the floral arch so names NEVER touch side roses */
   .hero-names {
-    flex-direction: row;
-    gap: 18px;
-    align-items: baseline;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
   }
 
   .hero-amp {
-    font-size: 0.78em;
+    font-size: 0.72em;
     margin: 0;
   }
 }
@@ -2749,18 +2750,11 @@ main {
   overflow: visible;
 }
 
-.hero-hanging-garland {
-  position: absolute;
-  top: calc(44px + var(--safe-top));
-  left: 50%;
-  width: min(104vw, 680px);
-  transform: translate3d(-50%, 0, 0);
-  transform-origin: 50% 0%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.94;
-  animation: garlandBreathe 7.5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 8px 18px rgba(42, 48, 38, 0.1));
+/* Remove old duplicate .hero-hanging-garland sizing above — keep gentle animation cleanly */
+.botanical-divider--slim {
+  width: min(74vw, 340px);
+  margin: -6px auto;
+  opacity: 0.92;
 }
 
 .hero-hanging-garland img {
@@ -2812,31 +2806,63 @@ main {
 .hero-arch-stage {
   position: relative;
   width: 100%;
-  max-width: 580px;
+  max-width: 560px;
   display: flex;
   justify-content: center;
-  padding-top: clamp(28px, 6vw, 48px);
+  padding-top: clamp(18px, 4vw, 34px);
 }
 
 .hero-floral-arch {
   position: absolute;
-  top: -18px;
+  top: -10px;
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  width: min(114%, 630px);
-  height: calc(100% + 36px);
+  width: min(104%, 560px);
+  height: calc(100% + 22px);
   object-fit: fill;
   pointer-events: none;
   z-index: 3;
-  opacity: 0.92;
+  opacity: 0.94;
   filter: drop-shadow(0 10px 24px rgba(42, 36, 30, 0.1));
 }
 
 .hero-card {
   position: relative;
   z-index: 2;
-  padding-top: clamp(118px, 27vw, 152px);
-  padding-bottom: clamp(46px, 8vw, 66px);
+  width: 100%;
+  max-width: 560px;
+  /* Strict safe-zone padding so every glyph stays cleanly inside the floral arch opening */
+  padding: clamp(128px, 28vw, 174px) clamp(76px, 20vw, 128px) clamp(50px, 9vw, 72px);
+}
+
+.hero-card .hero-names {
+  font-size: clamp(2.15rem, 9.2vw, 3.35rem);
+  line-height: 1.05;
+}
+
+.hero-card .hero-date {
+  font-size: clamp(0.92rem, 3.4vw, 1.18rem);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .hero-card .hero-names {
+    font-size: clamp(2.85rem, 5.2vw, 3.45rem);
+  }
+}
+
+.hero-hanging-garland {
+  position: absolute;
+  top: calc(36px + var(--safe-top));
+  left: 50%;
+  width: min(96vw, 600px);
+  transform: translate3d(-50%, 0, 0);
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  animation: garlandBreathe 7.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 18px rgba(42, 48, 38, 0.08));
 }
 
 .hero-rings-crest,
@@ -2954,8 +2980,11 @@ main {
   top: 0;
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  width: min(94%, 360px);
+  width: min(86%, 248px);
+  max-height: 76px;
   height: auto;
+  object-fit: contain;
+  object-position: top center;
   opacity: 0.72;
   z-index: 1;
   pointer-events: none;
@@ -2963,16 +2992,17 @@ main {
 
 .card-lace-bot {
   display: block;
-  width: 112px;
+  width: 96px;
   height: auto;
-  margin: 18px auto -12px;
-  opacity: 0.72;
+  margin: 22px auto -14px;
+  opacity: 0.68;
   transform: scaleY(-1);
   pointer-events: none;
 }
 
 .family-card {
-  padding-top: clamp(58px, 11vw, 72px);
+  padding-top: clamp(92px, 20vw, 108px);
+  padding-bottom: clamp(38px, 7vw, 48px);
 }
 
 /* 4. Couple Gallery — Sheer Silk Bow & Delicate Lace Accent (ZERO crop change!) */
@@ -3005,9 +3035,10 @@ main {
   pointer-events: none;
 }
 
-/* 5. Date — Embroidered Garlands & Always-Visible Ornate Pearl Medallion */
+/* 5. Date — Embroidered Garlands matched flush to card width & Always-Visible Pearl Medallion */
 .garland-frame {
   position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3016,24 +3047,25 @@ main {
 .garland-cap {
   position: relative;
   z-index: 3;
-  width: min(88vw, 390px);
+  width: min(94%, 440px);
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 8px 18px rgba(42, 36, 30, 0.14));
 }
 
 .garland-cap--top {
-  margin-bottom: -44px;
+  margin-bottom: clamp(-52px, -9vw, -34px);
 }
 
 .garland-cap--bot {
-  margin-top: -42px;
+  width: min(86%, 380px);
+  margin-top: clamp(-46px, -8vw, -28px);
 }
 
 .garland-frame .date-card {
   width: 100%;
-  padding-top: clamp(64px, 11vw, 84px);
-  padding-bottom: clamp(58px, 10vw, 76px);
+  padding-top: clamp(78px, 14vw, 98px);
+  padding-bottom: clamp(72px, 13vw, 90px);
 }
 
 .date-medallion {
@@ -3136,8 +3168,13 @@ main {
 .closing-card {
   position: relative;
   z-index: 2;
-  padding-top: clamp(66px, 12vw, 86px);
+  padding-top: clamp(98px, 20vw, 116px);
   overflow: visible;
+}
+
+.closing-card .card-lace-top {
+  width: min(86%, 248px);
+  max-height: 76px;
 }
 
 .closing-dove {
@@ -3188,8 +3225,12 @@ main {
   }
 
   .hero-floral-arch {
-    width: 108%;
-    top: -18px;
+    width: 104%;
+    top: -8px;
+  }
+
+  .hero-card {
+    padding: 122px 66px 46px;
   }
 
   .decor-lavender--left {

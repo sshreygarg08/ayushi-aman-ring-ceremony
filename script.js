@@ -1123,13 +1123,11 @@
         rootStyle.setProperty(cssVar, rgbaStr(m0[prop], m1[prop], t));
       }
 
-      // Continuous C1 twilight blend (zero step jumps at boundaries!) so frosted cards
-      // gracefully deepen into smoked evening glass or brighten into dawn pearl while
-      // keeping text sharp and WCAG-legible on every single frame.
+      // Guarantee crisp, high-contrast ink during EVERY millisecond of light<->dark crossings
       if (isPolarityCross) {
         const goingDark = relLum(m1.ivory) < relLum(m0.ivory);
-        // Smooth bell curve: 0 at rawT<=0.10, smoothly rises to 1 near 0.42..0.58, 0 at rawT>=0.90
-        const bell = smoothstep(0.10, 0.40, rawT) * (1 - smoothstep(0.60, 0.90, rawT));
+        // Wider solid cushion covering rawT 0.12..0.88 so cards NEVER pause in washed-out mid-gray fog!
+        const bell = smoothstep(0.06, 0.28, rawT) * (1 - smoothstep(0.72, 0.94, rawT));
         const mixColor = (baseArr, targetArr, w) => {
           const r = Math.round(lerp(baseArr[0], targetArr[0], w));
           const g = Math.round(lerp(baseArr[1], targetArr[1], w));
@@ -1148,37 +1146,37 @@
         };
 
         if (goingDark) {
-          blendVar("glassGrad1", "--glass-grad-1", [26, 32, 34, 0.78]);
-          blendVar("glassGrad2", "--glass-grad-2", [18, 22, 24, 0.72]);
-          blendVar("glassGrad3", "--glass-grad-3", [24, 28, 42, 0.78]);
-          blendVar("glassNav1", "--glass-nav-1", [24, 30, 32, 0.88]);
-          blendVar("glassNav2", "--glass-nav-2", [18, 22, 24, 0.78]);
-          blendVar("ink", "--ink", [244, 242, 236, 1]);
-          blendVar("inkMuted", "--ink-muted", [212, 218, 214, 1]);
-          blendVar("inkSubtle", "--ink-subtle", [184, 194, 188, 1]);
-          blendVar("sageDeep", "--sage-deep", [224, 204, 170, 1]);
-          blendVar("pillBg", "--pill-bg", [224, 204, 170, 1]);
+          blendVar("glassGrad1", "--glass-grad-1", [20, 26, 28, 0.88]);
+          blendVar("glassGrad2", "--glass-grad-2", [15, 20, 22, 0.84]);
+          blendVar("glassGrad3", "--glass-grad-3", [20, 24, 38, 0.88]);
+          blendVar("glassNav1", "--glass-nav-1", [20, 26, 28, 0.92]);
+          blendVar("glassNav2", "--glass-nav-2", [15, 20, 22, 0.86]);
+          rootStyle.setProperty("--ink", rawT < 0.24 ? "rgb(20, 24, 22)" : "rgb(248, 246, 240)");
+          rootStyle.setProperty("--ink-muted", rawT < 0.24 ? "rgb(64, 73, 68)" : "rgb(220, 224, 220)");
+          rootStyle.setProperty("--ink-subtle", rawT < 0.24 ? "rgb(82, 92, 86)" : "rgb(196, 204, 198)");
+          rootStyle.setProperty("--sage-deep", rawT < 0.24 ? "rgb(59, 82, 66)" : "rgb(232, 212, 174)");
+          blendVar("pillBg", "--pill-bg", [228, 208, 172, 1]);
           blendVar("pillInk", "--pill-ink", [18, 23, 20, 1]);
-          blendVar("btnBg", "--btn-bg", [224, 204, 170, 1]);
+          blendVar("btnBg", "--btn-bg", [228, 208, 172, 1]);
           blendVar("btnInk", "--btn-ink", [18, 23, 20, 1]);
-          blendVar("tile1", "--tile-1", [255, 255, 255, 0.12]);
-          blendVar("tile2", "--tile-2", [255, 255, 255, 0.05]);
+          blendVar("tile1", "--tile-1", [255, 255, 255, 0.14]);
+          blendVar("tile2", "--tile-2", [255, 255, 255, 0.06]);
         } else {
-          blendVar("glassGrad1", "--glass-grad-1", [250, 250, 246, 0.84]);
-          blendVar("glassGrad2", "--glass-grad-2", [242, 244, 240, 0.78]);
-          blendVar("glassGrad3", "--glass-grad-3", [234, 238, 246, 0.84]);
-          blendVar("glassNav1", "--glass-nav-1", [252, 252, 249, 0.9]);
-          blendVar("glassNav2", "--glass-nav-2", [244, 245, 242, 0.82]);
-          blendVar("ink", "--ink", [20, 24, 22, 1]);
-          blendVar("inkMuted", "--ink-muted", [64, 73, 68, 1]);
-          blendVar("inkSubtle", "--ink-subtle", [82, 92, 86, 1]);
-          blendVar("sageDeep", "--sage-deep", [59, 82, 66, 1]);
+          blendVar("glassGrad1", "--glass-grad-1", [252, 252, 249, 0.92]);
+          blendVar("glassGrad2", "--glass-grad-2", [244, 246, 242, 0.88]);
+          blendVar("glassGrad3", "--glass-grad-3", [238, 242, 248, 0.92]);
+          blendVar("glassNav1", "--glass-nav-1", [253, 253, 250, 0.94]);
+          blendVar("glassNav2", "--glass-nav-2", [246, 247, 244, 0.9]);
+          rootStyle.setProperty("--ink", rawT < 0.76 ? "rgb(248, 246, 240)" : "rgb(20, 24, 22)");
+          rootStyle.setProperty("--ink-muted", rawT < 0.76 ? "rgb(220, 224, 220)" : "rgb(64, 73, 68)");
+          rootStyle.setProperty("--ink-subtle", rawT < 0.76 ? "rgb(196, 204, 198)" : "rgb(82, 92, 86)");
+          rootStyle.setProperty("--sage-deep", rawT < 0.76 ? "rgb(232, 212, 174)" : "rgb(59, 82, 66)");
           blendVar("pillBg", "--pill-bg", [20, 24, 22, 1]);
           blendVar("pillInk", "--pill-ink", [246, 247, 243, 1]);
           blendVar("btnBg", "--btn-bg", [20, 24, 22, 1]);
           blendVar("btnInk", "--btn-ink", [246, 247, 243, 1]);
-          blendVar("tile1", "--tile-1", [255, 255, 255, 0.74]);
-          blendVar("tile2", "--tile-2", [255, 255, 255, 0.44]);
+          blendVar("tile1", "--tile-1", [255, 255, 255, 0.78]);
+          blendVar("tile2", "--tile-2", [255, 255, 255, 0.5]);
         }
       }
 
