@@ -1124,9 +1124,9 @@
       }
 
       // Guarantee crisp, high-contrast ink during EVERY millisecond of light<->dark crossings
+      // by actually checking the computed blended glass luminance (impossible to get white-on-white!)
       if (isPolarityCross) {
         const goingDark = relLum(m1.ivory) < relLum(m0.ivory);
-        // Wider solid cushion covering rawT 0.12..0.88 so cards NEVER pause in washed-out mid-gray fog!
         const bell = smoothstep(0.06, 0.28, rawT) * (1 - smoothstep(0.72, 0.94, rawT));
         const mixColor = (baseArr, targetArr, w) => {
           const r = Math.round(lerp(baseArr[0], targetArr[0], w));
@@ -1135,48 +1135,76 @@
           const a = lerp(baseArr[3], targetArr[3], w);
           return a >= 0.995 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
         };
-        const blendVar = (prop, cssVar, target) => {
+        const computeBlended = (prop, target) => {
           const base = [
             lerp(m0[prop][0], m1[prop][0], INK_KEYS.has(prop) ? tInk : tBg),
             lerp(m0[prop][1], m1[prop][1], INK_KEYS.has(prop) ? tInk : tBg),
             lerp(m0[prop][2], m1[prop][2], INK_KEYS.has(prop) ? tInk : tBg),
             lerp(m0[prop][3], m1[prop][3], INK_KEYS.has(prop) ? tInk : tBg),
           ];
-          rootStyle.setProperty(cssVar, mixColor(base, target, bell));
+          return [
+            Math.round(lerp(base[0], target[0], bell)),
+            Math.round(lerp(base[1], target[1], bell)),
+            Math.round(lerp(base[2], target[2], bell)),
+            lerp(base[3], target[3], bell),
+          ];
+        };
+        const blendVar = (prop, cssVar, target) => {
+          const out = computeBlended(prop, target);
+          rootStyle.setProperty(cssVar, out[3] >= 0.995 ? `rgb(${out[0]}, ${out[1]}, ${out[2]})` : `rgba(${out[0]}, ${out[1]}, ${out[2]}, ${out[3].toFixed(3)})`);
+          return out;
         };
 
+        let glassSample;
         if (goingDark) {
-          blendVar("glassGrad1", "--glass-grad-1", [20, 26, 28, 0.88]);
+          glassSample = blendVar("glassGrad1", "--glass-grad-1", [20, 26, 28, 0.88]);
           blendVar("glassGrad2", "--glass-grad-2", [15, 20, 22, 0.84]);
           blendVar("glassGrad3", "--glass-grad-3", [20, 24, 38, 0.88]);
           blendVar("glassNav1", "--glass-nav-1", [20, 26, 28, 0.92]);
           blendVar("glassNav2", "--glass-nav-2", [15, 20, 22, 0.86]);
-          rootStyle.setProperty("--ink", rawT < 0.24 ? "rgb(20, 24, 22)" : "rgb(248, 246, 240)");
-          rootStyle.setProperty("--ink-muted", rawT < 0.24 ? "rgb(64, 73, 68)" : "rgb(220, 224, 220)");
-          rootStyle.setProperty("--ink-subtle", rawT < 0.24 ? "rgb(82, 92, 86)" : "rgb(196, 204, 198)");
-          rootStyle.setProperty("--sage-deep", rawT < 0.24 ? "rgb(59, 82, 66)" : "rgb(232, 212, 174)");
-          blendVar("pillBg", "--pill-bg", [228, 208, 172, 1]);
-          blendVar("pillInk", "--pill-ink", [18, 23, 20, 1]);
-          blendVar("btnBg", "--btn-bg", [228, 208, 172, 1]);
-          blendVar("btnInk", "--btn-ink", [18, 23, 20, 1]);
           blendVar("tile1", "--tile-1", [255, 255, 255, 0.14]);
           blendVar("tile2", "--tile-2", [255, 255, 255, 0.06]);
         } else {
-          blendVar("glassGrad1", "--glass-grad-1", [252, 252, 249, 0.92]);
+          glassSample = blendVar("glassGrad1", "--glass-grad-1", [252, 252, 249, 0.92]);
           blendVar("glassGrad2", "--glass-grad-2", [244, 246, 242, 0.88]);
           blendVar("glassGrad3", "--glass-grad-3", [238, 242, 248, 0.92]);
           blendVar("glassNav1", "--glass-nav-1", [253, 253, 250, 0.94]);
           blendVar("glassNav2", "--glass-nav-2", [246, 247, 244, 0.9]);
-          rootStyle.setProperty("--ink", rawT < 0.76 ? "rgb(248, 246, 240)" : "rgb(20, 24, 22)");
-          rootStyle.setProperty("--ink-muted", rawT < 0.76 ? "rgb(220, 224, 220)" : "rgb(64, 73, 68)");
-          rootStyle.setProperty("--ink-subtle", rawT < 0.76 ? "rgb(196, 204, 198)" : "rgb(82, 92, 86)");
-          rootStyle.setProperty("--sage-deep", rawT < 0.76 ? "rgb(232, 212, 174)" : "rgb(59, 82, 66)");
-          blendVar("pillBg", "--pill-bg", [20, 24, 22, 1]);
-          blendVar("pillInk", "--pill-ink", [246, 247, 243, 1]);
-          blendVar("btnBg", "--btn-bg", [20, 24, 22, 1]);
-          blendVar("btnInk", "--btn-ink", [246, 247, 243, 1]);
           blendVar("tile1", "--tile-1", [255, 255, 255, 0.78]);
           blendVar("tile2", "--tile-2", [255, 255, 255, 0.5]);
+        }
+
+        // Composite glassSample over ivory backdrop to get true perceived card luminance
+        const bgRgb = [
+          lerp(m0.ivory[0], m1.ivory[0], tBg),
+          lerp(m0.ivory[1], m1.ivory[1], tBg),
+          lerp(m0.ivory[2], m1.ivory[2], tBg),
+        ];
+        const effRgb = [
+          lerp(bgRgb[0], glassSample[0], glassSample[3]),
+          lerp(bgRgb[1], glassSample[1], glassSample[3]),
+          lerp(bgRgb[2], glassSample[2], glassSample[3]),
+        ];
+        const useDarkInk = relLum(effRgb) >= 0.42;
+
+        if (useDarkInk) {
+          rootStyle.setProperty("--ink", "rgb(20, 24, 22)");
+          rootStyle.setProperty("--ink-muted", "rgb(56, 65, 60)");
+          rootStyle.setProperty("--ink-subtle", "rgb(74, 84, 78)");
+          rootStyle.setProperty("--sage-deep", "rgb(52, 74, 59)");
+          rootStyle.setProperty("--pill-bg", "rgb(20, 24, 22)");
+          rootStyle.setProperty("--pill-ink", "rgb(246, 247, 243)");
+          rootStyle.setProperty("--btn-bg", "rgb(20, 24, 22)");
+          rootStyle.setProperty("--btn-ink", "rgb(246, 247, 243)");
+        } else {
+          rootStyle.setProperty("--ink", "rgb(248, 246, 240)");
+          rootStyle.setProperty("--ink-muted", "rgb(222, 226, 222)");
+          rootStyle.setProperty("--ink-subtle", "rgb(198, 206, 200)");
+          rootStyle.setProperty("--sage-deep", "rgb(232, 212, 174)");
+          rootStyle.setProperty("--pill-bg", "rgb(228, 208, 172)");
+          rootStyle.setProperty("--pill-ink", "rgb(18, 23, 20)");
+          rootStyle.setProperty("--btn-bg", "rgb(228, 208, 172)");
+          rootStyle.setProperty("--btn-ink", "rgb(18, 23, 20)");
         }
       }
 
