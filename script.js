@@ -78,6 +78,28 @@
         const viewport = document.createElement("div");
         viewport.className = "photo-frame__viewport";
 
+        const bow = document.createElement("img");
+        bow.className = "photo-frame__bow";
+        bow.src = "assets/decor/bow-sheer.webp";
+        bow.alt = "";
+        bow.setAttribute("aria-hidden", "true");
+        bow.width = 400;
+        bow.height = 267;
+        bow.loading = "lazy";
+        bow.decoding = "async";
+        figure.appendChild(bow);
+
+        const lace = document.createElement("img");
+        lace.className = "photo-frame__lace";
+        lace.src = "assets/decor/lace-side.webp";
+        lace.alt = "";
+        lace.setAttribute("aria-hidden", "true");
+        lace.width = 420;
+        lace.height = 157;
+        lace.loading = "lazy";
+        lace.decoding = "async";
+        figure.appendChild(lace);
+
         const img = document.createElement("img");
         img.src = photo.src;
         img.alt = photo.alt || `${ev.couple || "Couple"} photograph ${idx + 1}`;
@@ -104,17 +126,21 @@
     const rsvpBtn = document.getElementById("rsvpBtn");
     const rsvpLabel = document.getElementById("rsvpBtnLabel");
     const rsvpHint = document.getElementById("rsvpHint");
+    const envLink = document.getElementById("closingEnvelopeLink");
     const rsvp = cfg.rsvp || {};
 
     if (rsvpWrap) {
       if (!rsvp.enabled) {
         rsvpWrap.hidden = true;
+        if (envLink) envLink.hidden = true;
       } else if (rsvpBtn) {
         const cleanPhone = String(rsvp.whatsappNumber || "").replace(/[^\d]/g, "");
         const msg = encodeURIComponent(rsvp.message || "");
-        rsvpBtn.href = cleanPhone
+        const waHref = cleanPhone
           ? `https://wa.me/${cleanPhone}?text=${msg}`
           : "#closing";
+        rsvpBtn.href = waHref;
+        if (envLink) envLink.href = waHref;
         if (rsvpLabel && rsvp.label) rsvpLabel.textContent = rsvp.label;
         if (rsvpHint) rsvpHint.hidden = !rsvp.isPlaceholder;
       }
@@ -483,13 +509,13 @@
     if (scrollRings && !prefersReducedMotion) {
       // Smooth S-curve waypoints: [progress, xVw, yVh, rotDeg, scale, opacity]
       const stops = [
-        [0.00,   0, -18,   0, 1.12, 0.64], // Hero: rises grandly behind crest straight from seal
-        [0.18,  26,  -8,  14, 0.90, 0.56], // Note: glides right behind bokeh, clear of sticker
-        [0.38, -28,   4, -14, 0.94, 0.56], // Families: sweeps left behind glass cards
-        [0.56,  28,   0,  11, 0.92, 0.54], // Couple: drifts right behind portrait frames
-        [0.74, -26,   8, -10, 0.88, 0.52], // Date: gently left behind countdown plaque
-        [0.88,  24,  -6,   8, 0.86, 0.48], // Venue: glides right
-        [1.00,   0, -12,   0, 1.00, 0.64], // Closing: settles symmetrically behind AA keepsake!
+        [0.00,   0, -18,   0, 1.10, 0.24], // Hero: whisper behind embroidered arch
+        [0.18,  26,  -8,  14, 0.90, 0.26], // Note: glides right behind bokeh, clear of proposal art
+        [0.38, -28,   4, -14, 0.94, 0.28], // Families: sweeps left behind glass cards
+        [0.56,  28,   0,  11, 0.92, 0.28], // Couple: drifts right behind portrait frames
+        [0.74, -26,   8, -10, 0.88, 0.24], // Date: gently left behind pearl medallion
+        [0.88,  24,  -6,   8, 0.86, 0.24], // Venue: glides right
+        [1.00,   0, -12,   0, 1.00, 0.30], // Closing: settles symmetrically behind AA keepsake
       ];
       let s0 = stops[0];
       let s1 = stops[stops.length - 1];

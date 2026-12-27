@@ -48,12 +48,12 @@ window.INVITE_CONFIG = {
   // and update the `src` values below.
   photos: [
     {
-      src: "assets/photos/1.jpeg",
+      src: "assets/photos/1.webp",
       alt: "Ayushi and Aman",
       caption: "Ayushi & Aman",
     },
     {
-      src: "assets/photos/2a.jpeg",
+      src: "assets/photos/2a.webp",
       alt: "Ayushi and Aman together",
       caption: "Together, beginning forever",
     },

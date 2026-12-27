@@ -139,6 +139,10 @@ iframe {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -434,7 +438,7 @@ code {
 }
 
 /* Ensure card content sits crisply above bevel and sheen overlays */
-.glass-card > :not(.card-bevel) {
+.glass-card > :not(.card-bevel):not(.card-lace-top):not(.photo-frame__bow):not(.photo-frame__lace):not(.closing-dove) {
   position: relative;
   z-index: 2;
 }
@@ -2410,6 +2414,15 @@ body.intro-locked .music-fab {
   .intro-tap-pill__dot,
   .env-sheen,
   .env-motes i,
+  .fp,
+  .ambient-leaf,
+  .hero-hanging-garland,
+  .side-jasmine,
+  .hero-floral-arch,
+  .swans-crest,
+  .closing-dove,
+  .closing-envelope,
+  .decor-lavender,
   .storybook-petals i,
   .storybook-glint,
   .couple-sticker *,
@@ -2514,5 +2527,688 @@ body.intro-locked .music-fab {
     padding: 0 20px;
     font-size: 11px;
     letter-spacing: 0.11em;
+  }
+}
+
+/* ==========================================================================
+   Embroidered Sage & Lilac Garden — Curated Decor, Curtains & Living Motion
+   ========================================================================== */
+
+/* Prevent horizontal scrollbar from peeking floral flourishes on mobile */
+body,
+main {
+  overflow-x: clip;
+}
+
+/* Ambient eucalyptus leaf shadows framing top corners */
+.ambient-leaf {
+  position: absolute;
+  top: -12px;
+  width: clamp(160px, 34vw, 290px);
+  height: clamp(150px, 30vw, 270px);
+  background: url("assets/decor/leaf-shadow.webp") no-repeat center / contain;
+  opacity: 0.28;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ambient-leaf--tl {
+  left: -36px;
+  transform-origin: 10% 10%;
+  animation: leafSwayL 9.5s ease-in-out infinite alternate;
+}
+
+.ambient-leaf--tr {
+  right: -36px;
+  transform-origin: 90% 10%;
+  transform: scaleX(-1);
+  animation: leafSwayR 10.8s ease-in-out infinite alternate;
+}
+
+@keyframes leafSwayL {
+  from { transform: rotate(-3deg) translate3d(0, 0, 0); }
+  to { transform: rotate(4deg) translate3d(8px, 6px, 0); }
+}
+
+@keyframes leafSwayR {
+  from { transform: scaleX(-1) rotate(-3deg) translate3d(0, 0, 0); }
+  to { transform: scaleX(-1) rotate(4.5deg) translate3d(-8px, 6px, 0); }
+}
+
+/* Real photographic silk & blush rose petals drifting smoothly across viewport */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fp {
+  position: absolute;
+  top: -48px;
+  height: auto;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 6px rgba(42, 34, 28, 0.1));
+  animation: realPetalFall 16s ease-in-out infinite;
+}
+
+.fp1 { left: 6%;  width: 22px; animation-duration: 16s; animation-delay: 0s; }
+.fp2 { left: 19%; width: 18px; animation-duration: 14s; animation-delay: -3.8s; }
+.fp3 { left: 82%; width: 24px; animation-duration: 18s; animation-delay: -7.2s; }
+.fp4 { left: 91%; width: 17px; animation-duration: 15.2s; animation-delay: -1.6s; }
+.fp5 { left: 12%; width: 19px; animation-duration: 17.4s; animation-delay: -10.4s; }
+.fp6 { left: 86%; width: 20px; animation-duration: 14.8s; animation-delay: -5.6s; }
+.fp7 { left: 48%; width: 16px; animation-duration: 19.6s; animation-delay: -12.8s; }
+
+@keyframes realPetalFall {
+  0%   { transform: translate3d(0, -40px, 0) rotate(0deg) scaleX(1); opacity: 0; }
+  10%  { opacity: 0.62; }
+  32%  { transform: translate3d(28px, 32vh, 0) rotate(78deg) scaleX(0.86); opacity: 0.56; }
+  64%  { transform: translate3d(-20px, 66vh, 0) rotate(172deg) scaleX(1.04); opacity: 0.5; }
+  90%  { opacity: 0.42; }
+  100% { transform: translate3d(18px, 110vh, 0) rotate(265deg) scaleX(0.92); opacity: 0; }
+}
+
+/* 0. Opening Silk Curtains + Scalloped Valance + Mother-of-Pearl Seal */
+.curtain-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain-panel {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 52%;
+  will-change: transform, opacity;
+  transition:
+    transform 1250ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    opacity 900ms var(--ease-out-expo) 420ms;
+}
+
+.curtain-panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.curtain-panel--left {
+  left: -1%;
+  transform-origin: left top;
+  box-shadow: inset -1px 0 0 rgba(196, 170, 120, 0.45), 14px 0 40px rgba(34, 38, 30, 0.14);
+}
+
+.curtain-panel--right {
+  right: -1%;
+  transform-origin: center center;
+  transform: scaleX(-1);
+  box-shadow: inset 1px 0 0 rgba(196, 170, 120, 0.45), -14px 0 40px rgba(38, 36, 52, 0.14);
+}
+
+.curtain-fold-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.curtain-fold-tint--sage {
+  background: linear-gradient(125deg, rgba(210, 226, 206, 0.36) 0%, rgba(246, 247, 243, 0.22) 60%, rgba(226, 232, 220, 0.32) 100%);
+}
+
+.curtain-fold-tint--lilac {
+  background: linear-gradient(235deg, rgba(214, 220, 244, 0.36) 0%, rgba(246, 247, 243, 0.22) 60%, rgba(226, 228, 242, 0.32) 100%);
+}
+
+.curtain-valance {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(108%, 920px);
+  max-height: 22vh;
+  z-index: 3;
+  filter: drop-shadow(0 12px 24px rgba(36, 30, 24, 0.18));
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 700ms ease 360ms;
+}
+
+.curtain-valance img {
+  display: block;
+  width: 100%;
+  max-height: 22vh;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.curtain-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 68% 62% at 50% 48%, rgba(252, 251, 247, 0.78) 0%, rgba(246, 245, 239, 0.38) 54%, rgba(232, 236, 228, 0.16) 100%);
+  transition: opacity 700ms ease;
+}
+
+/* Theatrical parting motion when tapped! */
+.intro-overlay.is-dismissed .curtain-panel--left {
+  transform: translate3d(-104%, 0, 0) skewX(-4deg);
+  opacity: 0.25;
+}
+
+.intro-overlay.is-dismissed .curtain-panel--right {
+  transform: translate3d(104%, 0, 0) scaleX(-1) skewX(4deg);
+  opacity: 0.25;
+}
+
+.intro-overlay.is-dismissed .curtain-valance {
+  transform: translate3d(-50%, -115%, 0);
+  opacity: 0;
+}
+
+.intro-overlay.is-dismissed .curtain-scrim {
+  opacity: 0;
+}
+
+/* Mother-of-pearl wax seal + gold interlocking rings */
+.wax-seal__disc--pearl {
+  display: grid;
+  place-items: center;
+}
+
+.pearl-seal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(102, 82, 52, 0.32));
+}
+
+.pearl-seal-rings {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 1px 3px rgba(110, 86, 46, 0.35));
+}
+
+.env-crest--pearl {
+  display: none;
+}
+
+.intro-content {
+  padding-top: clamp(28px, 6vh, 64px);
+}
+
+/* 1. Hero hanging floral garden garland, side jasmine & embroidered arch */
+.hero {
+  position: relative;
+  overflow: visible;
+}
+
+.hero-hanging-garland {
+  position: absolute;
+  top: calc(44px + var(--safe-top));
+  left: 50%;
+  width: min(104vw, 680px);
+  transform: translate3d(-50%, 0, 0);
+  transform-origin: 50% 0%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.94;
+  animation: garlandBreathe 7.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 18px rgba(42, 48, 38, 0.1));
+}
+
+.hero-hanging-garland img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes garlandBreathe {
+  from { transform: translate3d(-50%, -2px, 0) rotate(-0.6deg); }
+  to { transform: translate3d(-50%, 5px, 0) rotate(0.6deg); }
+}
+
+.side-jasmine {
+  position: absolute;
+  top: clamp(110px, 18vh, 190px);
+  width: clamp(92px, 24vw, 210px);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.88;
+  will-change: transform;
+  filter: drop-shadow(0 8px 18px rgba(34, 42, 34, 0.1));
+}
+
+.side-jasmine--left {
+  left: -24px;
+  transform-origin: 0% 100%;
+  animation: jasmineSwayL 6.8s ease-in-out infinite alternate;
+}
+
+.side-jasmine--right {
+  right: -24px;
+  transform-origin: 100% 100%;
+  transform: scaleX(-1);
+  animation: jasmineSwayR 7.4s ease-in-out infinite alternate;
+}
+
+@keyframes jasmineSwayL {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+
+@keyframes jasmineSwayR {
+  from { transform: scaleX(-1) rotate(-3.5deg); }
+  to { transform: scaleX(-1) rotate(2.5deg); }
+}
+
+.hero-arch-stage {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(28px, 6vw, 48px);
+}
+
+.hero-floral-arch {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(114%, 630px);
+  height: calc(100% + 36px);
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 24px rgba(42, 36, 30, 0.1));
+}
+
+.hero-card {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(118px, 27vw, 152px);
+  padding-bottom: clamp(46px, 8vw, 66px);
+}
+
+.hero-rings-crest,
+.date-rings-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto;
+  width: min(230px, 76%);
+}
+
+.hero-rings-crest img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(82, 64, 34, 0.2));
+}
+
+.date-rings-accent {
+  margin: 16px auto 0;
+}
+
+.date-rings-accent img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(82, 64, 34, 0.2));
+}
+
+.hero-rings-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(182, 152, 102, 0.55), transparent);
+}
+
+/* 2. Proposal Art Decor — Silk Bow & Pressed Lavender Sprigs */
+.storybook-wrap {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 24px;
+}
+
+.decor-silk-bow {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: clamp(132px, 38vw, 174px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(56, 40, 62, 0.18));
+}
+
+.decor-lavender {
+  position: absolute;
+  bottom: -14px;
+  width: clamp(78px, 22vw, 118px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(58, 46, 70, 0.16));
+  transform-origin: 50% 95%;
+}
+
+.decor-lavender--left {
+  left: -34px;
+  animation: lavSwayL 6.4s ease-in-out infinite alternate;
+}
+
+.decor-lavender--right {
+  right: -34px;
+  transform: scaleX(-1);
+  animation: lavSwayR 7s ease-in-out infinite alternate;
+}
+
+@keyframes lavSwayL {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(-3deg); }
+}
+
+@keyframes lavSwayR {
+  from { transform: scaleX(-1) rotate(-10deg); }
+  to { transform: scaleX(-1) rotate(-3deg); }
+}
+
+.note-lace-accent {
+  display: block;
+  width: clamp(120px, 34vw, 168px);
+  height: auto;
+  margin: 6px auto 14px;
+  opacity: 0.85;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(40, 34, 28, 0.1));
+}
+
+/* 3. Families — Twin Swans Crest & Scalloped Lace Trim */
+.swans-crest {
+  display: block;
+  width: clamp(160px, 46vw, 240px);
+  height: auto;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 8px 18px rgba(42, 36, 46, 0.12));
+  animation: swansGlide 6s ease-in-out infinite alternate;
+}
+
+@keyframes swansGlide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -5px, 0); }
+}
+
+.card-lace-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(94%, 360px);
+  height: auto;
+  opacity: 0.72;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card-lace-bot {
+  display: block;
+  width: 112px;
+  height: auto;
+  margin: 18px auto -12px;
+  opacity: 0.72;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.family-card {
+  padding-top: clamp(58px, 11vw, 72px);
+}
+
+/* 4. Couple Gallery — Sheer Silk Bow & Delicate Lace Accent (ZERO crop change!) */
+.photo-frame {
+  position: relative;
+  overflow: visible;
+}
+
+.photo-frame__bow {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: clamp(86px, 24vw, 118px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(56, 42, 36, 0.16));
+}
+
+.photo-frame__lace {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0) scaleY(-1);
+  width: 120px;
+  height: auto;
+  opacity: 0.78;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* 5. Date — Embroidered Garlands & Always-Visible Ornate Pearl Medallion */
+.garland-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.garland-cap {
+  position: relative;
+  z-index: 3;
+  width: min(88vw, 390px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(42, 36, 30, 0.14));
+}
+
+.garland-cap--top {
+  margin-bottom: -44px;
+}
+
+.garland-cap--bot {
+  margin-top: -42px;
+}
+
+.garland-frame .date-card {
+  width: 100%;
+  padding-top: clamp(64px, 11vw, 84px);
+  padding-bottom: clamp(58px, 10vw, 76px);
+}
+
+.date-medallion {
+  position: relative;
+  width: clamp(206px, 56vw, 250px);
+  aspect-ratio: 1 / 1;
+  margin: 18px auto 8px;
+  display: grid;
+  place-items: center;
+}
+
+.date-medallion__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 26px rgba(82, 66, 38, 0.22));
+}
+
+.date-medallion__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Always rich dark ink inside the cream-pearl medallion even during Midnight mode! */
+  color: #1f2522;
+}
+
+.date-medallion__content .date-hero__day {
+  font-size: clamp(1.05rem, 3.3vw, 1.25rem);
+  color: #4b614e;
+}
+
+.date-medallion__content .date-hero__numeral {
+  font-size: clamp(3.4rem, 12vw, 4.5rem);
+  line-height: 0.96;
+  margin: 2px 0;
+  color: #1a201d;
+}
+
+.date-medallion__content .date-hero__month {
+  font-size: clamp(0.95rem, 3vw, 1.18rem);
+  letter-spacing: 0.14em;
+  color: #2b342f;
+}
+
+/* 6. Venue — Garden Topiaries flanking Saffron Hall card */
+.venue-stage {
+  position: relative;
+}
+
+.venue-topiary {
+  position: absolute;
+  bottom: -14px;
+  width: clamp(72px, 19vw, 118px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 20px rgba(26, 34, 26, 0.18));
+}
+
+.venue-topiary--left {
+  left: -18px;
+}
+
+.venue-topiary--right {
+  right: -18px;
+  transform: scaleX(-1);
+}
+
+/* 7. Closing — Ivory Dove, Wax-Sealed Envelope & Garden Horizon */
+.section--closing {
+  position: relative;
+  overflow: visible;
+  padding-bottom: clamp(130px, 24vw, 210px);
+}
+
+.closing-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate3d(-50%, 0, 0);
+  width: min(116vw, 940px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 50%, transparent 100%);
+}
+
+.closing-horizon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.closing-card {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(66px, 12vw, 86px);
+  overflow: visible;
+}
+
+.closing-dove {
+  position: absolute;
+  top: -34px;
+  right: clamp(8px, 4vw, 32px);
+  width: clamp(78px, 22vw, 116px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(42, 40, 36, 0.14));
+  animation: doveFloat 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes doveFloat {
+  from { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  to { transform: translate3d(-8px, -10px, 0) rotate(3deg); }
+}
+
+.closing-envelope {
+  display: block;
+  width: clamp(148px, 42vw, 198px);
+  margin: -6px auto 18px;
+  transition: transform 320ms var(--ease-out-expo);
+  filter: drop-shadow(0 14px 26px rgba(46, 40, 32, 0.18));
+  animation: envBob 4.2s ease-in-out infinite alternate;
+}
+
+.closing-envelope img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.closing-envelope:hover {
+  transform: translate3d(0, -4px, 0) scale(1.04);
+}
+
+@keyframes envBob {
+  from { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  to { transform: translate3d(0, -6px, 0) rotate(1.5deg); }
+}
+
+@media (max-width: 480px) {
+  .side-jasmine {
+    width: 86px;
+    opacity: 0.72;
+  }
+
+  .hero-floral-arch {
+    width: 108%;
+    top: -18px;
+  }
+
+  .decor-lavender--left {
+    left: -18px;
+  }
+
+  .decor-lavender--right {
+    right: -18px;
+  }
+
+  .venue-topiary {
+    width: 66px;
+  }
+
+  .venue-topiary--left {
+    left: -10px;
+  }
+
+  .venue-topiary--right {
+    right: -10px;
   }
 }
